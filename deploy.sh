@@ -3,6 +3,14 @@
 # 用法：./deploy.sh [CSV路徑]   (預設 /workspace/subsidy/補助資料庫.csv)
 set -euo pipefail
 cd "$(dirname "$0")"
+# 2026-12-01：三段式第二段已接上每天 03:30。02:00–03:29 若無 STAGE2=1，略過以免舊 02:37 例行搶在 agy 審核前部署。緊急部署請設 FORCE_DEPLOY=1。
+if [ -e /workspace/cron/enabled/bz_stage2 ] && [ "${STAGE2:-0}" != 1 ] && [ "${FORCE_DEPLOY:-0}" != 1 ]; then
+  hhmm=$(TZ=Asia/Taipei date +%H%M)
+  if [ "$hhmm" -ge 200 ] && [ "$hhmm" -lt 330 ]; then
+    echo "略過：補助王三段式第二段將於 03:30 部署（緊急部署請設 FORCE_DEPLOY=1）"
+    exit 0
+  fi
+fi
 source /workspace/handoff/repo_lock.sh butzwang butzwang   # 程式鎖＋AI 鎖（RULES §7、§14，2026-10-20）
 CSV="${1:-/workspace/subsidy/補助資料庫_full.csv}"
 T=/workspace/subsidy/tools
