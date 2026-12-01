@@ -27,6 +27,8 @@ ST=collections.Counter(i['status'] for i in IT)
 ORGS=collections.defaultdict(list)
 for i in IT: ORGS[i['org']].append(i)
 BIGORG=sorted([o for o,v in ORGS.items() if len(v)>=3],key=lambda o:-len(ORGS[o]))
+# 2026-12-01：為所有主管機關產生頁面（不再限 3 筆以上），避免週報／對象頁連到不存在的機關頁
+ALLORG=sorted(ORGS.keys(),key=lambda o:-len(ORGS[o]))
 AD=('<div class="adbox"><b>仁禾管理顧問</b><br><a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><br>'
     '<a href="https://line.me/R/ti/p/@891tcxhu" target="_blank" rel="noopener">LINE 官方帳號：@891tcxhu</a></div>')
 MENU=[('/','首頁'),('/search.html','找獎補助'),('/deadlines.html','截止日曆'),('/weekly.html','每週摘要'),('/agencies/','依主管機關'),('/audiences/','依申請對象'),('/guide.html','申請指南'),('/glossary.html','名詞解釋'),('/qa.html','常見問答'),('/about-data.html','關於本站')]
@@ -95,7 +97,7 @@ web={"@type":"WebSite","@id":BASE+"/#site","url":BASE+"/","name":NAME,"alternate
 dset={"@type":"Dataset","@id":BASE+"/#dataset","name":"臺灣公部門獎補助計畫目錄","description":f"整理臺灣中央與地方政府獎勵、補助計畫 {len(IT):,} 項，含主管機關、申請對象、收件截止日與狀態，每日更新。","url":BASE+"/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":True,"creator":{"@id":BASE+"/#publisher"},"dateModified":TODAY,"spatialCoverage":"臺灣","keywords":["獎補助","政府補助","獎勵計畫","補助申請"]}
 aud_counts=collections.Counter(t for i in IT for t in i.get('targets',[]))
 home=(f'<h1>{NAME}：臺灣政府獎勵與補助計畫查詢</h1><section class="band"><form action="/search.html"><label>快速搜尋獎補助</label><input name="k" placeholder="輸入關鍵字，例如：數位轉型、文化、青年創業"><button>搜尋</button></form></section>'
- f'<section class="kpi"><div><b>{ST["開放中"]}</b>項 收件中</div><div><b>{ST["即將開放"]}</b>項 即將開放</div><div><b>{len(BIGORG)}</b>個 主管機關分類</div><div><b>{len(IT):,}</b>項 現行計畫</div></section>'
+ f'<section class="kpi"><div><b>{ST["開放中"]}</b>項 收件中</div><div><b>{ST["即將開放"]}</b>項 即將開放</div><div><b>{len(ORGS)}</b>個 主管機關分類</div><div><b>{len(IT):,}</b>項 現行計畫</div></section>'
  f'<p class="lead">{NAME}以「誰主辦、誰能申請、何時截止」三個角度，整理臺灣中央與地方政府的獎勵與補助公告，每天更新一次。</p>'
  f'<section class="box"><h2>收件中與即將開放</h2>{rows(OPEN[:15])}<p class="more"><a href="/deadlines.html">查看完整截止日曆 →</a></p></section>'
  '<div class="two"><section class="box"><h2>依申請對象瀏覽</h2><ul class="tiles">'+''.join(f'<li><a href="/audiences/{AUD[k][0]}.html">{AUD[k][1]}<span>{aud_counts[k]}</span></a></li>' for k in AUD if aud_counts[k])+'</ul></section>'
@@ -121,10 +123,10 @@ calitems=sorted([i for v in bym.values() for i in v],key=lambda i:i['deadline'])
 page('/deadlines.html',f'獎補助截止日曆 – {NAME}','依月份排列尚未截止的臺灣政府獎勵與補助計畫，掌握每項計畫的收件截止日，提早準備申請文件。',cal or '<p>目前沒有已公告截止日的計畫。</p>',[itemlist('/deadlines.html',calitems,'依截止日排列的獎補助')],[('/deadlines.html','截止日曆')],'只列出已公布截止日期、且尚未截止的計畫；常態受理或未公告日期者請用<a href="/search.html">找獎補助</a>查詢。')
 # 主管機關
 page('/agencies/',f'依主管機關瀏覽獎補助 – {NAME}','依中央部會、縣市政府與公所等主管機關分類瀏覽獎勵與補助計畫，查看各機關目前受理與即將開放的項目。',
- '<ul class="tiles wide">'+''.join(f'<li><a href="/agencies/{oslug(o)}.html">{E(o)}<span>{len(ORGS[o])}</span></a></li>' for o in BIGORG)+'</ul>',[],[('/agencies/','依主管機關')],f'共 {len(BIGORG)} 個主管機關有 3 項以上計畫；件數較少的機關可用搜尋功能查找。')
-for o in BIGORG:
+ '<ul class="tiles wide">'+''.join(f'<li><a href="/agencies/{oslug(o)}.html">{E(o)}<span>{len(ORGS[o])}</span></a></li>' for o in ALLORG)+'</ul>',[],[('/agencies/','依主管機關')],f'共 {len(ALLORG)} 個主管機關；其中 {len(BIGORG)} 個有 3 項以上計畫。每一個被引用的機關都有獨立頁面。')
+for o in ALLORG:
     v=srt(ORGS[o]); op=sum(1 for i in v if i['status']=='開放中'); p=f'/agencies/{oslug(o)}.html'
-    rel=[x for x in BIGORG if x!=o and (x[:3]==o[:3])][:6]
+    rel=[x for x in ALLORG if x!=o and (x[:3]==o[:3])][:6]
     page(p,f'{o}獎補助計畫 – {NAME}',f'{o}主管的獎勵與補助計畫共 {len(v)} 項，目前收件中 {op} 項，附收件截止日與原始公告連結。',
      rows(v,False)+(('<section class="box"><h2>相關機關</h2><ul class="tiles">'+''.join(f'<li><a href="/agencies/{oslug(x)}.html">{E(x)}<span>{len(ORGS[x])}</span></a></li>' for x in rel)+'</ul></section>') if rel else ''),
      [{"@type":"GovernmentOrganization","name":o},itemlist(p,v,f'{o}獎補助')],[('/agencies/','依主管機關'),(p,o)],f'{E(o)}目前列管 {len(v)} 項計畫，其中 {op} 項收件中。')
@@ -151,7 +153,7 @@ page('/audiences/',f'依申請對象瀏覽獎補助 – {NAME}','依企業、民
 # 單筆計畫頁
 for i in IT:
     p=f'/grants/{i["id"]}.html'; s=summ(i); sib=[x for x in srt(ORGS[i['org']]) if x['id']!=i['id']][:5]
-    kv=[('主管機關',f'<a href="/agencies/{oslug(i["org"])}.html">{E(i["org"])}</a>' if i['org'] in BIGORG else E(i['org'])),('辦理層級',E(i['level'])),('適用地區',E(i['region'])),('申請對象',E(i.get('target') or '')),('收件截止',E(i.get('deadlineText') or '依公告')),('目前狀態',E(i['status']))]
+    kv=[('主管機關',f'<a href="/agencies/{oslug(i["org"])}.html">{E(i["org"])}</a>'),('辦理層級',E(i['level'])),('適用地區',E(i['region'])),('申請對象',E(i.get('target') or '')),('收件截止',E(i.get('deadlineText') or '依公告')),('目前狀態',E(i['status']))]
     if i.get('cycle'): kv.append(('歷年辦理週期',E(i['cycle'])))
     if i.get('nextOpen'): kv.append(('下次開放（推估）',E(i['nextOpen'])))
     elig=[x for x in [i.get('target'),('身分類別：'+'、'.join(i.get('targets') or [])) if i.get('targets') else '',('適用地區：'+i['region']) if i.get('region') else ''] if x]
@@ -197,7 +199,7 @@ for i in IT:
         "areaServed":{"@type":"AdministrativeArea","name":('臺灣' if i.get('region') in ('全國','',None) else i['region'])},"url":BASE+p,"sameAs":i['url'],"isRelatedTo":{"@id":BASE+p+"#grant"}}
     if i.get('target'): gs["audience"]={"@type":"Audience","audienceType":i['target'][:200]}
     if i.get('targets'): gs["category"]=list(i['targets'])
-    page(p,f'{i["name"]}｜{i["org"]} – {NAME}',f'{i["org"]}「{i["name"]}」：{s[:80]}',body,[g,gs,gfl],[('/agencies/'+oslug(i['org'])+'.html' if i['org'] in BIGORG else '/search.html',i['org']),(p,(i['name'] or i['org']+' 獎補助計畫')[:30])],h1=f'{i["name"] or i["org"]+" 獎補助計畫"}：誰可以申請？什麼時候截止？')
+    page(p,f'{i["name"]}｜{i["org"]} – {NAME}',f'{i["org"]}「{i["name"]}」：{s[:80]}',body,[g,gs,gfl],[('/agencies/'+oslug(i['org'])+'.html',i['org']),(p,(i['name'] or i['org']+' 獎補助計畫')[:30])],h1=f'{i["name"] or i["org"]+" 獎補助計畫"}：誰可以申請？什麼時候截止？')
 GUIDE='''<section class="box"><h2>一、申請流程</h2><ol class="steps"><li><b>確認資格</b>：核對公告中的申請對象、設立年限、所在地區、產業別與是否有重複申請限制。</li><li><b>確認時程</b>：記下收件起訖日、是否分梯次，以及線上系統或紙本郵寄的截止時間（郵戳或送達為準）。</li><li><b>下載表件</b>：自主管機關公告頁下載最新年度的申請須知、計畫書格式與切結書，不要沿用舊年度格式。</li><li><b>撰寫計畫書</b>：寫清楚現況問題、執行內容、時程、預算編列與預期效益（可量化指標）。</li><li><b>編列經費</b>：區分補助款與自籌款，依須知的科目與比例上限編列。</li><li><b>送件與補件</b>：依指定方式送件，留意補件通知期限。</li><li><b>審查與簽約</b>：可能有書面審查、簡報或實地訪視；核定後依規定簽約、執行與核銷。</li></ol></section>
 <section class="box"><h2>二、常見準備文件清單</h2><ul class="check"><li>申請表與計畫書（依當年度格式）</li><li>公司或商業登記證明、立案證書（團體）</li><li>負責人身分證明文件影本</li><li>最近年度財務報表或營業稅申報資料</li><li>無欠稅證明（依主管機關要求）</li><li>勞保或投保人數證明（若資格與員工數有關）</li><li>經費預算表與報價單</li><li>切結書、個資同意書、利益迴避聲明等</li><li>其他佐證：專利、合作意向書、過往成果</li></ul><p class="sm">實際應備文件以各計畫申請須知為準。</p></section>
 <section class="box"><h2>三、提高通過率的小提醒</h2><ul><li>提早兩到四週開始準備，預留用印與補件時間。</li><li>計畫目標要對應主管機關的政策方向與評分項目。</li><li>預算合理且有報價佐證，避免集中在單一科目。</li><li>送件前再對一次頁數、格式與簽章。</li></ul></section>'''
@@ -253,7 +255,7 @@ open(f'{OUT}/llms.txt','w').write(f'''# {NAME}（Taiwan Grant & Award Informatio
 - [找獎補助（關鍵字搜尋）]({BASE}/search.html)
 - [截止日曆]({BASE}/deadlines.html)：依月份列出未截止計畫
 - [每週摘要：本週新開放／即將截止]({BASE}/weekly.html)
-- [依主管機關]({BASE}/agencies/)：{len(BIGORG)} 個機關分類
+- [依主管機關]({BASE}/agencies/)：{len(ALLORG)} 個機關分類
 - [依申請對象]({BASE}/audiences/)：企業、民間團體、學校研究、個人青年、政府機關
 - 單一計畫頁：{BASE}/grants/<編號>.html，含主管機關、對象、截止日、狀態、原始公告連結
 
