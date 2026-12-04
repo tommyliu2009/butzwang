@@ -29,8 +29,8 @@ for i in IT: ORGS[i['org']].append(i)
 BIGORG=sorted([o for o,v in ORGS.items() if len(v)>=3],key=lambda o:-len(ORGS[o]))
 # 2026-12-01：為所有主管機關產生頁面（不再限 3 筆以上），避免週報／對象頁連到不存在的機關頁
 ALLORG=sorted(ORGS.keys(),key=lambda o:-len(ORGS[o]))
-AD=('<div class="adbox"><b>仁禾管理顧問</b><br><a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><br>'
-    '<a href="https://line.me/R/ti/p/@891tcxhu" target="_blank" rel="noopener">LINE 官方帳號：@891tcxhu</a></div>')
+AD=('<div class="adbox"><b>仁禾管理顧問</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>'
+    'Line 帳號: tommyliu2009</div>')
 MENU=[('/','首頁'),('/search.html','找獎補助'),('/deadlines.html','截止日曆'),('/weekly.html','每週摘要'),('/agencies/','依主管機關'),('/audiences/','依申請對象'),('/guide.html','申請指南'),('/glossary.html','名詞解釋'),('/qa.html','常見問答'),('/about-data.html','關於本站')]
 ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾管理顧問","email":"renhe74123@gmail.com","url":BASE+"/","sameAs":["https://line.me/R/ti/p/@891tcxhu"]}
 pages=[]; PLM_KEY={}
