@@ -32,7 +32,7 @@ ALLORG=sorted(ORGS.keys(),key=lambda o:-len(ORGS[o]))
 AD=('<div class="adbox"><b>仁禾管理顧問</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>'
     'Line 帳號: tommyliu2009</div>')
 MENU=[('/','首頁'),('/search.html','找獎補助'),('/deadlines.html','截止日曆'),('/weekly.html','每週摘要'),('/agencies/','依主管機關'),('/audiences/','依申請對象'),('/guide.html','申請指南'),('/glossary.html','名詞解釋'),('/qa.html','常見問答'),('/about-data.html','關於本站')]
-ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾管理顧問","email":"renhe74123@gmail.com","url":BASE+"/","sameAs":["https://line.me/R/ti/p/@891tcxhu"]}
+ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾管理顧問","email":"tommyliu2009@gmail.com","url":BASE+"/","sameAs":["https://line.me/ti/p/~tommyliu2009"]}
 pages=[]; PLM_KEY={}
 # 2026-11-16 GEO#11/14：搜尋引擎驗證碼（使用者從 Search Console／Bing 取得後填入 /workspace/shared-data/site_verification.json，不填就不輸出）
 _VF='/workspace/shared-data/site_verification.json'; _V=(json.load(open(_VF)).get('www.grantking.tw',{}) if os.path.exists(_VF) else {})
@@ -84,7 +84,7 @@ FAQ=[('這個網站整理了哪些獎補助？',f'目前收錄 {len(IT):,} 項�
 ('多久更新一次？','每天清晨自動彙整各機關官網與公開平台的新公告後重新產生網頁，頁首會顯示最後更新時間（台北時間）。'),
 ('可以直接在這裡送件嗎？','不行。本站只做整理與導覽，每個計畫頁都附主管機關原始公告連結，申請表件與送件方式請依原公告辦理。'),
 ('「預估下次開放」是怎麼來的？','依同一計畫過去幾年的公告與截止時間推算，只供規劃參考，實際仍以主管機關最新公告為準。'),
-('需要有人協助規劃或撰寫申請文件怎麼辦？','可聯繫頁面上的仁禾管理顧問（renhe74123@gmail.com、LINE 官方帳號 @891tcxhu）。')]
+('需要有人協助規劃或撰寫申請文件怎麼辦？','可聯繫頁面上的仁禾管理顧問（tommyliu2009@gmail.com、LINE 官方帳號 tommyliu2009）。')]
 def faqld(path): return {"@type":"FAQPage","@id":BASE+path+"#faq","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in FAQ]}
 def faqhtml(n=None): return '<div class="faq">'+''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a,b in FAQ[:n])+'</div>'
 ABOUT=(f'<section class="box" id="about"><h2>關於本站・資料來源與更新頻率</h2><ul><li><b>資料來源：</b>中央部會、各縣市政府與鄉鎮市區公所官方網站公告，並參考政府新聞稿與公開彙整平台。</li>'
@@ -249,7 +249,7 @@ open(f'{OUT}/llms.txt','w').write(f'''# {NAME}（Taiwan Grant & Award Informatio
 
 最後更新：{GEN[:10] or TODAY}（{GEN or TODAY}，台北時間）。下方清單中的日期皆為各計畫的「收件截止日」，不是本站更新日。
 
-維運：仁禾管理顧問（renhe74123@gmail.com，LINE 官方帳號：@891tcxhu）。各計畫內容以主管機關公告為準。
+維運：仁禾管理顧問（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。各計畫內容以主管機關公告為準。
 
 ## 瀏覽方式
 - [找獎補助（關鍵字搜尋）]({BASE}/search.html)

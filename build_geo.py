@@ -64,11 +64,11 @@ FAQ=[('補助王是什麼？',f'補助王（www.subsidyking.tw）是仁禾管理
  ('「預估下次開放」怎麼算？','依同一計畫過去幾年的公告與截止月份推算，例如每年約 3 月公告、5 月截止，僅供提前準備參考。'),
  ('企業可以申請哪些補助？',f'補助對象為企業的現行計畫約 {sum("企業" in i["targets"] for i in IT)} 筆，常見如 SBIR、SIIR、地方型 SBIR、數位轉型與節能補助，可在「補助對象：企業」頁查看。'),
  ('使用補助王要付費嗎？','查詢完全免費，不需註冊。'),
- ('需要補助申請或計畫書撰寫協助，可以找誰？','可以聯絡網站維護者仁禾管理顧問：Email renhe74123@gmail.com，LINE 官方帳號：@891tcxhu。')]
+ ('需要補助申請或計畫書撰寫協助，可以找誰？','可以聯絡網站維護者仁禾管理顧問：Email tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009。')]
 mk('/faq.html','補助王常見問答：資料來源、更新頻率與補助申請｜補助王','補助王常見問題：資料來源、更新頻率、目前開放中的補助、預估下次開放的算法與申請協助。','常見問答',f'關於補助王最常被問到的 {len(FAQ)} 個問題。',''.join(f'<div class="card"><h2>{esc(q)}</h2><p>{esc(a)}</p></div>' for q,a in FAQ))
 mk('/about.html','關於補助王：資料來源與維護者仁禾管理顧問｜補助王','補助王由仁禾管理顧問建置維護，彙整政府官網補助公告，說明收錄範圍、更新頻率與聯絡方式。','關於補助王',f'補助王由仁禾管理顧問建置與維護，收錄現行 {C:,} 筆、歷史 {H:,} 筆補助。',
  f'<div class="card"><h2>網站介紹</h2><p>{esc(DESC)}</p></div><div class="card"><h2>資料來源</h2><ul><li>{SRC}。</li><li>收錄範圍：現行補助 {C:,} 筆；歷史紀錄 109–115 年 {H:,} 筆。</li><li>更新頻率：每天凌晨自動更新。</li><li>實際申請資格、金額與期限以主辦單位公告為準。</li></ul></div>'
- '<div class="card"><h2>維護者</h2><p><b>仁禾管理顧問</b><br>Email：<a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><br>LINE 官方帳號：<a href="https://line.me/R/ti/p/@891tcxhu">@891tcxhu</a><br>服務：政府補助申請、計畫書撰寫、政府標案投標策略、商業模式顧問。</p><p>姊妹站：<a href="https://www.bidking.tw/">標案王（台灣政府標案搜尋）</a></p></div>')
+ '<div class="card"><h2>維護者</h2><p><b>仁禾管理顧問</b><br>Email：<a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>LINE 官方帳號：<a href="https://line.me/ti/p/~tommyliu2009">tommyliu2009</a><br>服務：政府補助申請、計畫書撰寫、政府標案投標策略、商業模式顧問。</p><p>姊妹站：<a href="https://www.bidking.tw/">標案王（台灣政府標案搜尋）</a></p></div>')
 ORG=geo.org(BASE); WEB=geo.website(BASE,NAME,DESC,BASE+'/?q={search_term_string}')
 def gs(i):
     g={'@type':'GovernmentService','name':i['name'],'provider':{'@type':'GovernmentOrganization','name':i['org']},'areaServed':{'@type':'Place','name':'臺灣' if i['region']=='全國' else i['region']},'serviceType':'政府補助','url':i['url']}
@@ -153,13 +153,13 @@ json.dump(LM,open(STATE,'w'))
 _IK='/workspace/shared-data/indexnow_key.txt'   # 2026-11-16 GEO#5：IndexNow 金鑰檔（公開檔案）
 if os.path.exists(_IK): _k=open(_IK).read().strip(); open(f'{_k}.txt','w').write(_k)
 open('sitemap.xml','w').write(geo.sitemap(SM)); open('robots.txt','w').write(geo.robots(BASE))
-L=['# 補助王（subsidyking.tw）',f'> {DESC}','',f'維護者：仁禾管理顧問（renhe74123@gmail.com，LINE 官方帳號：@891tcxhu）。資料來源：{SRC}。最近更新：{GEN}（台北時間）。','',
+L=['# 補助王（subsidyking.tw）',f'> {DESC}','',f'維護者：仁禾管理顧問（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。資料來源：{SRC}。最近更新：{GEN}（台北時間）。','',
    '## 引用本站',f'- 建議寫法：「資料來源：補助王（{BASE}/），YYYY-MM-DD 查詢」；引用單一計畫時，請一併附上該計畫頁（{BASE}/p/<編號>.html）或主辦單位官方公告連結。',
    '- 補助資格、金額與期限會變動，請以主辦單位最新公告為準，並註明查詢日期。','',
    '## 資料授權與更正',
    '- 各補助的公告原文、法規與附件，權利屬各主辦機關；本站整理的是名稱、主辦單位、對象、期限與官方連結等事實資訊，每筆附原始出處。',
    '- 本站整理的清單與欄位可免費引用，請註明「補助王」與網址；本站不是政府機關，引用時請勿寫成官方資料。',
-   '- 更正管道：發現資料錯誤或連結失效，請寄 renhe74123@gmail.com 或洽 LINE 官方帳號 @891tcxhu，附上計畫名稱與正確的官方公告連結，確認後於每日更新時修正。','','## 主要頁面',
+   '- 更正管道：發現資料錯誤或連結失效，請寄 tommyliu2009@gmail.com 或洽 LINE 官方帳號 tommyliu2009，附上計畫名稱與正確的官方公告連結，確認後於每日更新時修正。','','## 主要頁面',
    f'- [補助搜尋首頁]({BASE}/)：可依關鍵字、狀態、主辦層級、補助對象、地區篩選；支援 {BASE}/?q=關鍵字',f'- [開放中與即將開放的補助]({BASE}/open.html)：{st["開放中"]+st["即將開放"]} 筆',f'- [全部現行補助]({BASE}/list.html)：{C:,} 筆靜態清單',
    f'- [常見問答]({BASE}/faq.html)',f'- [關於補助王與資料來源]({BASE}/about.html)',f'- [完整說明（llms-full.txt）]({BASE}/llms-full.txt)',f'- 單筆計畫頁：{BASE}/p/<編號>.html（共 {len(DSEL):,} 頁，含主辦單位、對象、受理期間、歷年週期與官方公告連結）','','## 依地區']+[f'- [{r}]({BASE}/r/{urllib.parse.quote(slug(r))}.html)' for r in REG]+['','## 依補助對象']+[f'- [{t}]({BASE}/t/{urllib.parse.quote(slug(t))}.html)' for t in TGT]+['','## 姊妹站','- [標案王 bidking.tw](https://www.bidking.tw/)：台灣政府標案搜尋']
 open('llms.txt','w').write('\n'.join(L)+'\n')
