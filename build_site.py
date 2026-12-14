@@ -155,6 +155,11 @@ for r in rows:
     assert not any(isinstance(v, str) and STRONG.search(v) for v in r.values()), r['name']
     if not r['name']: print('WARN 名稱空白', r['id'])
 
+# 2026-12-14：民眾申請指南（guides/guides.json → guides_lib）。併入網站清單（data.js），data.json 另放 guides 欄位，不動 items，
+# 以免影響獎補助資訊網、研發補助王等讀 data.json 的下游。
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import guides_lib
+GUIDES = guides_lib.load_items(targets)
 gen = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
 # 最後抓取來源時間（由 /workspace/subsidy/daily_fetch.py 或每日例行工作寫入）
 fetched = ''
@@ -164,10 +169,13 @@ except Exception: pass
 cur = [r for r in rows if r['kind'] != '歷史']
 hist = [{k: v for k, v in r.items() if k not in ('cycle','nextOpen','firstSeen','updated','deadlineText','verified','linkStatus','regions','start') and v not in ('', None, [])} for r in rows if r['kind'] == '歷史']
 out = {'generated': gen, 'fetched': fetched, 'count': len(cur), 'histCount': len(hist), 'items': cur}
+out['guides'] = GUIDES
+def js_data(o):
+    d = dict(o); d['items'] = list(o['items']) + list(o.get('guides', [])); d['count'] = o['count'] + len(o.get('guides', [])); d.pop('guides', None); return d
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 with open(OUT[:-2], 'w', encoding='utf-8') as f:
-    f.write('window.BZW_DATA=' + json.dumps(out, ensure_ascii=False) + ';')
+    f.write('window.BZW_DATA=' + json.dumps(js_data(out), ensure_ascii=False) + ';')
 import glob as _g
 for old in _g.glob(os.path.join(os.path.dirname(OUT), 'data_hist*.js')): os.remove(old)
 years = sorted({h.get('year','') for h in hist if h.get('year')}, reverse=True)
@@ -176,7 +184,7 @@ for y in years:
         f.write('(window.BZW_HIST=window.BZW_HIST||{})[%s]=' % json.dumps(y) + json.dumps([h for h in hist if h.get('year')==y], ensure_ascii=False, separators=(',',':')) + ';')
 out['histYears'] = {y: sum(1 for h in hist if h.get('year')==y) for y in years}
 with open(OUT[:-2], 'w', encoding='utf-8') as f:
-    f.write('window.BZW_DATA=' + json.dumps(out, ensure_ascii=False) + ';')
+    f.write('window.BZW_DATA=' + json.dumps(js_data(out), ensure_ascii=False) + ';')
 rows = cur
 # 快取版本號：每次建置自動更新 data.js／app.js／style.css 的 ?v=（2026-11-15）
 VER = datetime.datetime.now(TZ).strftime('%Y%m%d%H%M')
@@ -186,6 +194,6 @@ for hp in _g.glob(os.path.join(os.path.dirname(OUT), '*.html')):
     # 頁尾時間直接寫進 HTML（搜尋引擎或 JS 未載入時不再顯示「—」）
     h1 = re.sub(r'<b id="updated">[^<]*</b>', f'<b id="updated">{gen}</b>', h1)
     h1 = re.sub(r'<b id="fetched">[^<]*</b>', f'<b id="fetched">{fetched or "—"}</b>', h1)
-    h1 = re.sub(r'<span id="total">[^<]*</span>', f'<span id="total">{len(cur)}</span>', h1)
+    h1 = re.sub(r'<span id="total">[^<]*</span>', f'<span id="total">{len(cur) + len(GUIDES)}</span>', h1)
     if h1 != h0: open(hp, 'w', encoding='utf-8').write(h1)
 print(f'wrote {OUT} ({len(cur)} current, {len(hist)} history, generated {gen})')

@@ -13,13 +13,13 @@ const items0 = DATA.items.map(x => {
   let status = x.status;
   if (d !== null && d < 0 && status === '開放中') status = '已截止';
   if (x.start && status === '即將開放' && x.start <= todayIso && (d === null || d >= 0)) status = '開放中';   // 受理開始日已到
-  return {...x, days: d, status, regions: x.regions || String(x.region||'').split('、').filter(Boolean), _txt: [x.name, x.org, x.target, x.summary, x.cycle, x.nextOpen, x.region].join(' ').toLowerCase()};
+  return {...x, days: d, status, regions: x.regions || String(x.region||'').split('、').filter(Boolean), category: x.category || '補助', _txt: [x.name, x.org, x.target, x.summary, x.cycle, x.nextOpen, x.region, x.category].join(' ').toLowerCase()};
 });
 let items = items0; const CUR = items0; let HIST = null; let MODE = '現行';
-const prep = x => { const d = daysLeft(x.deadline); return {...x, days: d, regions: x.regions || String(x.region||'').split('、').filter(Boolean), _txt: [x.name, x.org, x.target, x.summary, x.region, x.year, x.parent].join(' ').toLowerCase()}; };
+const prep = x => { const d = daysLeft(x.deadline); return {...x, category: x.category || '補助', days: d, regions: x.regions || String(x.region||'').split('、').filter(Boolean), _txt: [x.name, x.org, x.target, x.summary, x.region, x.year, x.parent].join(' ').toLowerCase()}; };
 
 const RANGES = [['all','不限'],['7','7 天內'],['30','30 天內'],['90','90 天內'],['rolling','隨時受理/待公告']];
-const state = {q:'', status:new Set(['開放中','即將開放','常態性/依公告']), level:new Set(), targets:new Set(), range:'all', region:'', org:'', sort:'deadline'};
+const state = {q:'', status:new Set(['開放中','即將開放','常態性/依公告']), level:new Set(), targets:new Set(), category:new Set(), range:'all', region:'', org:'', sort:'deadline'};
 
 function counts(key){ const m = {}; items.forEach(x => [].concat(x[key] ?? []).forEach(v => m[v] = (m[v]||0)+1)); return m; }
 const bound = new Set(); let statusTouched = false;
@@ -34,6 +34,7 @@ function buildChips(key, order){
 buildChips('status', ['開放中','即將開放','常態性/依公告','已截止','歷史(已結束)']);
 buildChips('level', ['中央','縣市','鄉鎮市','民間/其他']);
 buildChips('targets');
+buildChips('category', ['補助','貸款']);
 const rbox = document.querySelector('.chips[data-key="range"]');
 rbox.innerHTML = RANGES.map(([v,l]) => `<button class="chip" data-v="${v}">${l}</button>`).join('');
 rbox.addEventListener('click', e => { const b = e.target.closest('.chip'); if(b){ state.range = b.dataset.v; render(); }});
@@ -54,7 +55,7 @@ const qBtn = $('#qBtn'); if (qBtn) qBtn.addEventListener('click', doSearch);
 // 頁面載入前已輸入的字也要算
 if (qEl.value.trim()) state.q = qEl.value.trim().toLowerCase();
 { const u = new URLSearchParams(location.search).get('q'); if (u) { qEl.value = u; state.q = u.trim().toLowerCase(); } }
-$('#reset').onclick = () => { state.status.clear(); state.level.clear(); state.targets.clear(); state.range='all'; state.region=''; state.org=''; state.q=''; statusTouched=false;
+$('#reset').onclick = () => { state.status.clear(); state.level.clear(); state.targets.clear(); state.category.clear(); state.range='all'; state.region=''; state.org=''; state.q=''; statusTouched=false;
   $('#q').value=''; $('#region').value=''; $('#org').value=''; render(); };
 $('#openFilters').onclick = () => $('#filters').classList.add('open');
 $('#applyFilters').onclick = () => $('#filters').classList.remove('open');
@@ -74,6 +75,7 @@ function match(x){
   if (state.status.size && !(state.q && !statusTouched) && !state.status.has(x.status)) return false;
   if (state.level.size && !state.level.has(x.level)) return false;
   if (state.targets.size && !x.targets.some(v => state.targets.has(v))) return false;
+  if (state.category.size && !state.category.has(x.category)) return false;
   if (state.region && !x.regions.includes(state.region)) return false;
   if (state.org && x.org !== state.org) return false;
   if (state.range === 'rolling') return x.days === null;
@@ -92,13 +94,13 @@ function sortFn(a,b){
 }
 function card(x){
   return `<article class="card ${x.status==='已截止'?'closed':''}" data-id="${x.id}" tabindex="0">
-    <div class="top"><span class="st st-${esc(x.status)}">${esc(x.status)}</span><span class="tag lv-${esc(x.level)}">${esc(x.level)}</span>${x.region && x.region!=='全國'?`<span class="tag">📍${esc(x.region)}</span>`:''}</div>
+    <div class="top"><span class="st st-${esc(x.status)}">${esc(x.status)}</span><span class="tag lv-${esc(x.level)}">${esc(x.level)}</span>${x.category==='貸款'?'<span class="tag">貸款</span>':''}${x.guide?'<span class="tag">申請指南</span>':''}${x.region && x.region!=='全國'?`<span class="tag">📍${esc(x.region)}</span>`:''}</div>
     <h3>${esc(x.name)}</h3>
     <div class="org">🏛 ${esc(x.org)}${x.target?`　👥 ${esc(x.target)}`:''}</div>
     <p class="summary">${esc(x.summary)}</p>
     ${x.cycle||x.nextOpen?`<div class="cycle">🔁 ${esc(x.nextOpen||x.cycle)}</div>`:''}${x.kind==='歷史'?`<div class="cycle">🗂 ${esc(x.year)}年度${x.parent?'　所屬：'+esc(x.parent):''}</div>`:''}
     <div class="bottom"><span class="dl">截止 <b>${esc(fmtDate(x))}</b>${badge(x)}</span>
-      ${x.url?`<a class="btn primary" href="${esc(su(x.url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">原始連結 ↗</a>`:''}</div>
+      ${x.guide?`<a class="btn primary" href="/p/${x.id}.html" onclick="event.stopPropagation()">申請指南</a>`:''}${x.url?`<a class="btn${x.guide?'':' primary'}" href="${esc(su(x.url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">原始連結 ↗</a>`:''}</div>
   </article>`;
 }
 let RES = [], shown = 0; const PAGE = 60;
@@ -143,7 +145,7 @@ function openModal(id){
       ${row('最後核實', [x.verified, x.linkStatus].filter(Boolean).join(' ／ '))}
     </dl>
     ${x.notes ? `<div class="notes"><b>備註／參考連結</b><br>${linkify(x.notes)}</div>` : ''}
-    <div class="actions">${x.url?`<a class="btn primary" href="${esc(su(x.url))}" target="_blank" rel="noopener">前往原始公告 ↗</a>`:''}
+    <div class="actions">${x.guide?`<a class="btn primary" href="/p/${x.id}.html">看申請指南</a>`:''}${x.url?`<a class="btn primary" href="${esc(su(x.url))}" target="_blank" rel="noopener">前往原始公告 ↗</a>`:''}
       <button class="btn" data-close>關閉</button></div>`;
   $('#modal').hidden = false; document.body.style.overflow = 'hidden';
 }
@@ -162,8 +164,8 @@ function setMode(m){
   MODE = m; document.querySelectorAll('#kindToggle .chip').forEach(b => b.classList.toggle('on', b.dataset.k === m));
   items = m === '歷史' ? HIST : CUR;
   statusTouched = false; state.status = m === '歷史' ? new Set() : new Set(['開放中','即將開放','常態性/依公告']);
-  state.level.clear(); state.targets.clear(); state.region=''; state.org=''; state.range='all';
-  buildChips('status', ['開放中','即將開放','常態性/依公告','已截止','歷史(已結束)']); buildChips('level', ['中央','縣市','鄉鎮市','民間/其他']); buildChips('targets');
+  state.level.clear(); state.targets.clear(); state.category.clear(); state.region=''; state.org=''; state.range='all';
+  buildChips('status', ['開放中','即將開放','常態性/依公告','已截止','歷史(已結束)']); buildChips('level', ['中央','縣市','鄉鎮市','民間/其他']); buildChips('targets'); buildChips('category', ['補助','貸款']);
   fillSelect($('#region'), 'regions'); fillSelect($('#org'), 'org'); $('#region').value=''; $('#org').value='';
   $('#total').textContent = items.length; render();
 }

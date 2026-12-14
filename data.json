@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 04:03",
+ "generated": "2026-12-14 23:37",
  "fetched": "2026-12-14 02:10",
  "count": 3132,
  "histCount": 45669,
@@ -97813,6 +97813,272 @@
    "year": "116",
    "parent": "",
    "kind": "現行"
+  }
+ ],
+ "guides": [
+  {
+   "id": 900001,
+   "name": "運動幣（115年）領用指南",
+   "org": "運動部",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": "2026-02-08",
+   "start": "2026-01-26",
+   "deadlineText": "登記已於2026-02-08截止；中籤者抵用至2026-12-31",
+   "target": "登記並中籤的民眾（本人使用）",
+   "targets": [
+    "個人/青年"
+   ],
+   "summary": "運動部115年運動幣：中籤民眾可領500元額度，到合作店家抵用「做運動」「看比賽」「添裝備」；115年度登記與抽籤已結束，抵用期限至2026年12月31日。",
+   "url": "https://500.gov.tw/",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "已截止",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "補助",
+   "guide": true
+  },
+  {
+   "id": 900002,
+   "name": "生育補助（生育給付補足至每胎10萬元）申請指南",
+   "org": "勞動部勞工保險局",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": null,
+   "start": "2026-01-01",
+   "deadlineText": "依官方公告",
+   "target": "參加勞保、國保、農保的女性被保險人，以及未參加相關社會保險的生母",
+   "targets": [
+    "其他"
+   ],
+   "summary": "2026年1月1日起分娩或早產，每胎生育補助補足至10萬元；有參加勞保、國保、農保者與生育給付合併發給，未參加相關社會保險的生母可另申請10萬元生育補助。",
+   "url": "https://events.bli.gov.tw/Activities/202601_04/",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "常態性/依公告",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "補助",
+   "guide": true
+  },
+  {
+   "id": 900003,
+   "name": "租金補貼（116年300億元中央擴大租金補貼）申請指南",
+   "org": "內政部國土管理署",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": "2027-12-31",
+   "start": "2027-01-01",
+   "deadlineText": "2027-12-31 下午5時止（116年度）",
+   "target": "租屋且家庭成員均無自有住宅的民眾（含單身青年、新婚與育有未成年子女家庭、弱勢家庭）",
+   "targets": [
+    "個人/青年"
+   ],
+   "summary": "內政部國土管理署公告：116年300億元中央擴大租金補貼自2027年1月1日上午9時起受理至12月31日下午5時止，計畫戶數74萬戶，以線上申請為主，舊戶由系統帶入。",
+   "url": "https://www.gov.tw/News_Content_37_561179",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "即將開放",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "補助",
+   "guide": true
+  },
+  {
+   "id": 900004,
+   "name": "育兒津貼（育有未滿2歲兒童）申請指南",
+   "org": "衛生福利部社會及家庭署",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": null,
+   "start": null,
+   "deadlineText": "依官方公告",
+   "target": "育有未滿2歲、未接受公共化或準公共托育服務的我國籍兒童的家長",
+   "targets": [
+    "其他"
+   ],
+   "summary": "育有未滿2歲兒童的育兒津貼，每月第1名子女5,000元、第2名6,000元、第3名以上7,000元；向兒童戶籍地鄉鎮市區公所申請，也可線上申請。",
+   "url": "https://www.gov.tw/News_Content_2_375315",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "常態性/依公告",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "補助",
+   "guide": true
+  },
+  {
+   "id": 900005,
+   "name": "育嬰留職停薪津貼申請指南",
+   "org": "勞動部勞工保險局",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": null,
+   "start": null,
+   "deadlineText": "依官方公告",
+   "target": "就業保險年資滿1年、子女未滿3歲並辦理育嬰留職停薪的被保險人",
+   "targets": [
+    "其他"
+   ],
+   "summary": "育嬰留職停薪津貼按投保薪資60%按月發給，每一子女最長6個月，政府另加發20%薪資補助併同發給；可由本人或投保單位線上申請，也可書面申請。",
+   "url": "https://www.bli.gov.tw/0102832.html",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "常態性/依公告",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "補助",
+   "guide": true
+  },
+  {
+   "id": 900006,
+   "name": "失業給付（就業保險）申請指南",
+   "org": "勞動部勞工保險局",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": null,
+   "start": null,
+   "deadlineText": "離職退保後2年內辦理",
+   "target": "非自願離職且參加就業保險的勞工",
+   "targets": [
+    "其他"
+   ],
+   "summary": "非自願離職的就業保險被保險人，按平均月投保薪資60%領失業給付，最長6個月（45歲以上或領有身心障礙證明者最長9個月）；須先向公立就業服務機構辦理失業認定。",
+   "url": "https://www.bli.gov.tw/0100405.html",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "常態性/依公告",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "補助",
+   "guide": true
+  },
+  {
+   "id": 900007,
+   "name": "微型創業鳳凰貸款申請指南",
+   "org": "勞動部勞動力發展署",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": null,
+   "start": null,
+   "deadlineText": "依官方公告",
+   "target": "有意創業的女性、中高齡者與離島居民（事業負責人）",
+   "targets": [
+    "其他"
+   ],
+   "summary": "勞動部微型創業鳳凰貸款：最高200萬元（小規模商業50萬元），按郵政儲金2年期定儲機動利率加0.575%計息，前2年利息由勞動部全額補貼，提供9成5信用保證。",
+   "url": "https://www.gov.tw/News_Content_2_392722",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "常態性/依公告",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "貸款",
+   "guide": true
+  },
+  {
+   "id": 900008,
+   "name": "青年創業貸款申請指南",
+   "org": "經濟部中小及新創企業署",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": null,
+   "start": null,
+   "deadlineText": "依官方公告",
+   "target": "負責人18至45歲、設立未滿8年的中小企業",
+   "targets": [
+    "企業"
+   ],
+   "summary": "經濟部中小及新創企業署青年創業貸款：週轉性支出最高600萬元、資本性支出最高1,200萬元，利率為郵局2年期定儲機動利率加0.575%，向承貸金融機構申請。",
+   "url": "https://assist.nat.gov.tw/wSite/ct?xItem=281384&ctNode=150&mp=2",
+   "sourceType": "民眾申請指南",
+   "firstSeen": "2026-12-14",
+   "updated": "2026-12-14",
+   "verified": "2026-12-14",
+   "linkStatus": "",
+   "status": "常態性/依公告",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "",
+   "parent": "",
+   "kind": "現行",
+   "category": "貸款",
+   "guide": true
   }
  ]
 }

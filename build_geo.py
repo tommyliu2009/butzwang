@@ -7,7 +7,10 @@ sys.path.insert(0,'/workspace/shared-data'); import geo
 from geo import esc
 BASE='https://www.subsidyking.tw'; NAME='補助王'
 NOW=datetime.datetime.now(); NOWS=NOW.strftime('%Y-%m-%d %H:%M'); TODAY=NOW.date().isoformat()
-D=json.load(open('data.json')); IT=D['items']; GEN=D.get('generated',NOWS)
+D=json.load(open('data.json')); GEN=D.get('generated',NOWS)
+import guides_lib   # 2026-12-14：民眾申請指南併入清單與專頁（guides/guides.json）
+GRAW={g['id']:g for g in guides_lib.load_raw()}
+IT=D['items']+D.get('guides',[])
 C=len(IT); H=D.get('histCount',0)
 st=collections.Counter(i['status'] for i in IT); lv=collections.Counter(i['level'] for i in IT)
 OPEN=sorted([i for i in IT if i['status'] in ('開放中','即將開放')],key=lambda i:i.get('deadline') or '9999')
@@ -42,7 +45,7 @@ def table(items):
     t='<table><tr><th>補助計畫</th><th class="hide-m">主辦單位</th><th>地區</th><th>截止／狀態</th></tr>'
     for i in items:
         nx=f'<div class="crumb">{esc(i.get("nextOpen",""))}</div>' if i.get('nextOpen') else ''
-        t+=f'<tr><td><a href="{esc(i["url"])}" target="_blank" rel="noopener">{esc(i["name"])}</a><div class="crumb">{esc(i.get("target",""))}｜{esc((i.get("summary") or "")[:120])}{(f'｜<a href="/p/{i["id"]}.html">計畫詳情</a>' if i['id'] in DIDS else '')}</div></td><td class="hide-m">{esc(i["org"])}</td><td>{esc(i["region"])}</td><td>{esc(i.get("deadlineText") or "依公告")}<div class="crumb">{esc(i["status"])}</div>{nx}</td></tr>'
+        t+=f'<tr><td><a href="{esc(i["url"])}" target="_blank" rel="noopener">{esc(i["name"])}</a><div class="crumb">{esc(i.get("target",""))}｜{esc((i.get("summary") or "")[:120])}{(f'｜<a href="/p/{i["id"]}.html">{"申請指南" if i.get("guide") else "計畫詳情"}</a>' if i['id'] in DIDS else '')}</div></td><td class="hide-m">{esc(i["org"])}</td><td>{esc(i["region"])}</td><td>{esc(i.get("deadlineText") or "依公告")}<div class="crumb">{esc(i["status"])}</div>{nx}</td></tr>'
     return t+'</table>'
 def srt(items): return sorted(items,key=lambda i:({'開放中':0,'即將開放':1,'常態性/依公告':2,'已截止':3}.get(i['status'],4),i.get('deadline') or '9999'))
 REG=[r for r,c in collections.Counter(x for i in IT for x in (i.get('regions') or [i['region']])).most_common() if c>=5]
@@ -71,7 +74,7 @@ mk('/about.html','關於補助王：資料來源與維護者仁禾管理顧問�
  '<div class="card"><h2>維護者</h2><p><b>仁禾管理顧問</b><br>Email：<a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>LINE 官方帳號：<a href="https://line.me/ti/p/~tommyliu2009">tommyliu2009</a><br>服務：政府補助申請、計畫書撰寫、政府標案投標策略、商業模式顧問。</p><p>姊妹站：<a href="https://www.bidking.tw/">標案王（台灣政府標案搜尋）</a></p></div>')
 ORG=geo.org(BASE); WEB=geo.website(BASE,NAME,DESC,BASE+'/?q={search_term_string}')
 def gs(i):
-    g={'@type':'GovernmentService','name':i['name'],'provider':{'@type':'GovernmentOrganization','name':i['org']},'areaServed':{'@type':'Place','name':'臺灣' if i['region']=='全國' else i['region']},'serviceType':'政府補助','url':i['url']}
+    g={'@type':'GovernmentService','name':i['name'],'provider':{'@type':'GovernmentOrganization','name':i['org']},'areaServed':{'@type':'Place','name':'臺灣' if i['region']=='全國' else i['region']},'serviceType':('政府貸款' if i.get('category')=='貸款' else '政府補助'),'url':i['url']}
     if i.get('target'): g['audience']={'@type':'Audience','audienceType':i['target']}
     if i.get('summary'): g['description']=i['summary'][:300]
     return g
@@ -99,8 +102,14 @@ for i in DSEL:
           +(('<div class="card"><h2>相關補助</h2><ul>'+''.join(f'<li><a href="/p/{x["id"]}.html">{esc(x["name"])}</a>｜{esc(x["org"])}｜{esc(x["status"])}</li>' for x in rel)+'</ul></div>') if rel else ''))
     desc=f'{i["name"]}：{i["org"]}主辦，補助對象為{i.get("target") or "依公告"}，目前{i["status"]}，受理期間{period(i)}。附官方公告連結。'[:150]
     title=f'{i["name"]}｜{i["org"]}｜補助王'
+    LEAD=f'{i["org"]}｜{i["status"]}｜{i.get("deadlineText") or "依公告"}'
+    if i.get('guide'):   # 民眾申請指南專頁（2026-12-14）：內文由 guides_lib 依 guides/guides.json 產生
+        g_=GRAW[i['id']]
+        body=guides_lib.render_body(g_,[(x['id'],x['name'],x['org']) for x in IT if x.get('guide') and x['id']!=i['id']])
+        desc=i['summary'][:150]
+        LEAD=f'{i["org"]}｜{i.get("category","補助")}申請指南｜最後核對日 {g_["verified"]}'
     h=(f'<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{CSS}</head><body>'
-       f'<header class="top"><div class="wrap hd"><div><a class="brand" href="/">👑 補助王--仁禾管理顧問</a><div class="crumb">{NAV}</div><h1>{esc(i["name"])}</h1><p class="lead">{esc(i["org"])}｜{esc(i["status"])}｜{esc(i.get("deadlineText") or "依公告")}</p></div>{AD}</div></header>'
+       f'<header class="top"><div class="wrap hd"><div><a class="brand" href="/">👑 補助王--仁禾管理顧問</a><div class="crumb">{NAV}</div><h1>{esc(i["name"])}</h1><p class="lead">{esc(LEAD)}</p></div>{AD}</div></header>'
        f'<main class="wrap">{body}</main><footer class="wrap foot">資料整理自主辦單位官方公告，實際申請資格、金額與期限以主辦單位公告為準。<br>© 補助王｜仁禾管理顧問</footer></body></html>')
     g=[ORG,WEB,{'@type':'WebPage','@id':url+'#webpage','url':url,'name':title,'description':desc,'inLanguage':'zh-Hant-TW','isPartOf':{'@id':BASE+'/#website'},'publisher':{'@id':BASE+'/#org'},'mainEntity':{'@id':url+'#service'},'breadcrumb':{'@id':url+'#bc'}},
        dict(gs(i),**{'@id':url+'#service'})]
@@ -162,6 +171,9 @@ L=['# 補助王（subsidyking.tw）',f'> {DESC}','',f'維護者：仁禾管理�
    '- 更正管道：發現資料錯誤或連結失效，請寄 tommyliu2009@gmail.com 或洽 LINE 官方帳號 tommyliu2009，附上計畫名稱與正確的官方公告連結，確認後於每日更新時修正。','','## 主要頁面',
    f'- [補助搜尋首頁]({BASE}/)：可依關鍵字、狀態、主辦層級、補助對象、地區篩選；支援 {BASE}/?q=關鍵字',f'- [開放中與即將開放的補助]({BASE}/open.html)：{st["開放中"]+st["即將開放"]} 筆',f'- [全部現行補助]({BASE}/list.html)：{C:,} 筆靜態清單',
    f'- [常見問答]({BASE}/faq.html)',f'- [關於補助王與資料來源]({BASE}/about.html)',f'- [完整說明（llms-full.txt）]({BASE}/llms-full.txt)',f'- 單筆計畫頁：{BASE}/p/<編號>.html（共 {len(DSEL):,} 頁，含主辦單位、對象、受理期間、歷年週期與官方公告連結）','','## 依地區']+[f'- [{r}]({BASE}/r/{urllib.parse.quote(slug(r))}.html)' for r in REG]+['','## 依補助對象']+[f'- [{t}]({BASE}/t/{urllib.parse.quote(slug(t))}.html)' for t in TGT]+['','## 姊妹站','- [標案王 bidking.tw](https://www.bidking.tw/)：台灣政府標案搜尋']
+_gi=[x for x in IT if x.get('guide')]
+if _gi:   # 民眾申請指南（2026-12-14）
+    _k=L.index('## 依地區'); L[_k:_k]=['## 民眾申請指南（含創業貸款；每頁附官方連結與最後核對日）']+[f'- [{x["name"]}]({BASE}/p/{x["id"]}.html)：{x["summary"]}' for x in _gi]+['']
 open('llms.txt','w').write('\n'.join(L)+'\n')
 F=L+['',f'## 統計（{GEN}）',f'- 現行 {C:,} 筆，歷史 {H:,} 筆']+[f'- {k}：{v:,} 筆' for k,v in st.items()]+['','## 常見問答']+[f'### {q}\n{a}\n' for q,a in FAQ]
 F+=['','## 開放中與即將開放的補助']+[f'- {i["name"]}｜{i["org"]}｜{i["region"]}｜對象：{i.get("target","")}｜截止：{i.get("deadlineText") or "依公告"}｜{(i.get("summary") or "")[:150]}｜{i["url"]}' for i in OPEN]
