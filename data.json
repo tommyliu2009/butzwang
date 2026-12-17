@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-17 03:57",
+ "generated": "2026-12-17 09:16",
  "fetched": "2026-12-17 02:10",
- "count": 3141,
+ "count": 3145,
  "histCount": 45669,
  "items": [
   {
@@ -94939,25 +94939,25 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2026-12-09",
+   "deadline": "2027-01-25",
    "start": null,
-   "deadlineText": "2026-12-09",
+   "deadlineText": "2027-01-25",
    "target": "符合國科會補助專題研究計畫作業要點之大專校院、研究機構及計畫主持人",
    "targets": [
     "民間團體",
     "學校/研究"
    ],
    "summary": "單一整合型計畫，學門代碼HZZ26-人社淨零；10/30舉辦徵件說明會；115/12/9前依徵求公告備函申請，依審查結果及預算擇優補助。",
-   "url": "https://www.nstc.gov.tw/hum/ch/detail/53e368e3-4b61-4f6e-aa77-85f9a4d20454",
+   "url": "https://www.nstc.gov.tw/hum/ch/detail/04d5e256-29b2-4844-941d-16eb3b4fbef6",
    "sourceType": "國科會官網（人文處計畫徵求）",
    "firstSeen": "2026-10-26",
-   "updated": "2026-12-10",
-   "verified": "2026-12-09",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
    "linkStatus": "正常",
-   "status": "已截止",
+   "status": "開放中",
    "cycle": "年度",
    "nextOpen": "依公告",
-   "notes": "115/10/7公告",
+   "notes": "115/10/7公告；延長受理：截止日延長至 2027-01-25；國科會人文處 2026/12/10 公告「延長申請案受理期限至116年1月25日」",
    "year": "116",
    "parent": "國科會專題研究計畫",
    "kind": "現行"
@@ -95162,9 +95162,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "符合國科會補助專題研究計畫作業要點之大專校院、研究機構及計畫主持人",
    "targets": [
     "民間團體",
@@ -95174,13 +95174,13 @@
    "url": "https://www.nstc.gov.tw/eng/ch/detail/53ac1c70-c5fe-4a14-b5f5-5a2fd559b137",
    "sourceType": "國科會官網（工程處計畫徵求）",
    "firstSeen": "2026-10-26",
-   "updated": "2026-10-26",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "依公告",
-   "notes": "截止日依徵求公告PDF：https://www.nstc.gov.tw/nstc/attachments/257642d2-e57a-447c-b981-a180572ce267",
+   "notes": "截止日依徵求公告PDF：https://www.nstc.gov.tw/nstc/attachments/257642d2-e57a-447c-b981-a180572ce267；延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "國科會專題研究計畫",
    "kind": "現行"
@@ -95194,9 +95194,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "學研機構及符合資格之計畫主持人",
    "targets": [
     "民間團體"
@@ -95205,13 +95205,13 @@
    "url": "https://www.nstc.gov.tw/sci/ch/detail/6c0f90aa-1879-4fdb-aa96-4f83fbe5582f",
    "sourceType": "國科會官網（科教國合處計畫徵求）",
    "firstSeen": "2026-10-26",
-   "updated": "2026-10-26",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "2027-09（依公告）",
-   "notes": "截止日依徵求書PDF：https://www.nstc.gov.tw/nstc/attachments/fb70e4cd-2632-498e-a59b-4783bf61b6d3；部分主題116/3/1後改隨到隨審",
+   "notes": "截止日依徵求書PDF：https://www.nstc.gov.tw/nstc/attachments/fb70e4cd-2632-498e-a59b-4783bf61b6d3；部分主題116/3/1後改隨到隨審；延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "國科會專題研究計畫",
    "kind": "現行"
@@ -95993,9 +95993,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2026-12-02",
+   "deadline": "2026-12-31",
    "start": null,
-   "deadlineText": "2026-12-02",
+   "deadlineText": "2026-12-31",
    "target": "符合國科會專題研究計畫主持人資格之臺方研究人員（共同主持人、博士後、博士生可參與）",
    "targets": [
     "學校/研究"
@@ -96004,13 +96004,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/32419664-94c1-44c7-8a27-7b86c76c18ac?l=ch",
    "sourceType": "國科會官網（科教國合處計畫徵求）",
    "firstSeen": "2026-11-04",
-   "updated": "2026-12-03",
-   "verified": "2026-12-02",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
    "linkStatus": "正常",
-   "status": "已截止",
+   "status": "開放中",
    "cycle": "年度",
    "nextOpen": "依公告",
-   "notes": "申請須知見官網附件",
+   "notes": "申請須知見官網附件；延長受理：截止日由 2026-12-02 延長至 2026-12-31；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "國科會國際合作計畫",
    "kind": "現行"
@@ -96024,9 +96024,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-04",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-04",
+   "deadlineText": "2027-01-21",
    "target": "工程領域中堅學者（依徵求公告資格）",
    "targets": [
     "其他"
@@ -96035,13 +96035,13 @@
    "url": "https://www.nstc.gov.tw/eng/ch/detail/b220e825-8b97-4bad-800c-7ddd53203985",
    "sourceType": "國科會官網（工程處計畫徵求）",
    "firstSeen": "2026-11-04",
-   "updated": "2026-11-04",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "依公告",
-   "notes": "徵求公告PDF見官網附件",
+   "notes": "徵求公告PDF見官網附件；延長受理：截止日由 2027-01-04 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "國科會專題研究計畫",
    "kind": "現行"
@@ -96278,9 +96278,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "符合國科會補助專題研究計畫作業要點之申請機構與計畫主持人／共同主持人",
    "targets": [
     "民間團體",
@@ -96290,13 +96290,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/c8d1b079-d884-4df2-be6e-59a72a597ed7?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "含個別型／整合型；隨到隨審資格另依要點第十點",
+   "notes": "含個別型／整合型；隨到隨審資格另依要點第十點；延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "專題研究計畫",
    "kind": "現行"
@@ -96310,9 +96310,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "45歲以下（1982/1/1後出生）具博士學位或已具專題計畫主持人資格之年輕學者（育嬰得延長）",
    "targets": [
     "其他"
@@ -96321,13 +96321,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/a22a1727-07a2-4063-a413-6c2111a28b02?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "研究主持費月支3萬元；原2030跨世代年輕學者方案",
+   "notes": "研究主持費月支3萬元；原2030跨世代年輕學者方案；延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "青穗學者計畫",
    "kind": "現行"
@@ -96341,9 +96341,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "45歲以下且已具備國科會專題研究計畫主持人資格者",
    "targets": [
     "學校/研究"
@@ -96352,13 +96352,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/b1e90825-225f-46cd-8f53-36560b848298?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "",
+   "notes": "延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "優秀年輕學者研究計畫",
    "kind": "現行"
@@ -96372,9 +96372,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "具專題計畫主持人資格，且累獲國科會傑出研究獎二次並於第二次獲獎之8/1起滿二年以上者",
    "targets": [
     "學校/研究"
@@ -96383,13 +96383,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/d3f257c3-a02c-4bfd-bcd1-a9488a3d728a?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "另參作業要點「特約研究人員從事特約研究計畫」",
+   "notes": "另參作業要點「特約研究人員從事特約研究計畫」；延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "特約研究計畫",
    "kind": "現行"
@@ -96403,9 +96403,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2026-12-14",
+   "deadline": "2026-12-21",
    "start": null,
-   "deadlineText": "2026-12-14",
+   "deadlineText": "2026-12-21",
    "target": "符合國科會補助專題研究計畫作業要點第3點規定者（不含同點第2款人員）",
    "targets": [
     "學校/研究"
@@ -96414,13 +96414,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/9afcfb96-efee-404e-8163-eb59423e45c9?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-12-15",
-   "verified": "2026-12-14",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
    "linkStatus": "正常",
-   "status": "已截止",
+   "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "優先自然科學優勢領域或永續發展目標",
+   "notes": "優先自然科學優勢領域或永續發展目標；延長受理：截止日由 2026-12-14 延長至 2026-12-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "卓越領航研究計畫",
    "kind": "現行"
@@ -96434,9 +96434,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-20",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-20",
+   "deadlineText": "2027-01-21",
    "target": "教育部一覽表之技專校院或私立大學校院及其符合專題計畫主持人資格之教師",
    "targets": [
     "學校/研究"
@@ -96445,13 +96445,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/4174847b-c82a-499e-9196-223164f4e517?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "",
+   "notes": "延長受理：截止日由 2027-01-20 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "實務型研究專案",
    "kind": "現行"
@@ -96496,9 +96496,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2026-12-18",
+   "deadline": "2027-01-07",
    "start": null,
-   "deadlineText": "2026-12-18",
+   "deadlineText": "2027-01-07",
    "target": "符合國科會補助專題研究計畫作業要點規定之申請機構與主持人",
    "targets": [
     "民間團體",
@@ -96508,13 +96508,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/58ff35a0-e94a-4b3e-b50f-9c9ed4c88a51?l=ch",
    "sourceType": "國科會計畫徵求專區",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "",
+   "notes": "延長受理：截止日由 2026-12-18 延長至 2027-01-07；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "科普產品製播推廣",
    "kind": "現行"
@@ -96528,9 +96528,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-21",
    "start": null,
-   "deadlineText": "2027-01-07",
+   "deadlineText": "2027-01-21",
    "target": "113/8/1至116/7/31間未執行國科會專題計畫之女性研究人員（隨到隨審資格者除外；曾獲本專案者不得再申請）",
    "targets": [
     "學校/研究"
@@ -96539,13 +96539,13 @@
    "url": "https://www.nstc.gov.tw/folksonomy/detail/16d6e42f-9e7f-4004-867e-6afcaed6ae71?l=ch",
    "sourceType": "國科會公告",
    "firstSeen": "2026-11-08",
-   "updated": "2026-11-08",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "年度",
    "nextOpen": "次年同期",
-   "notes": "公告更新日期2026/11/03；PDF徵求文 https://www.nstc.gov.tw/nstc/attachments/fc967d29-2f88-49ae-a9df-67cd7039f18b",
+   "notes": "公告更新日期2026/11/03；PDF徵求文 https://www.nstc.gov.tw/nstc/attachments/fc967d29-2f88-49ae-a9df-67cd7039f18b；延長受理：截止日由 2027-01-07 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "鼓勵女性從事科學及技術研究",
    "kind": "現行"
@@ -96683,9 +96683,9 @@
    "regions": [
     "全國"
    ],
-   "deadline": "2027-01-13",
+   "deadline": "2027-01-21",
    "start": "2026-11-13",
-   "deadlineText": "2027-01-13",
+   "deadlineText": "2027-01-21",
    "target": "大專校院及學術研究機構（須有合作企業）",
    "targets": [
     "企業",
@@ -96696,13 +96696,13 @@
    "url": "https://www.nstc.gov.tw/spu/ch/detail/e1978126-92a7-4e3f-a832-1c9d70f30427",
    "sourceType": "政府",
    "firstSeen": "2026-11-15",
-   "updated": "2026-11-15",
+   "updated": "2026-12-17",
    "verified": "2026-12-17",
    "linkStatus": "正常",
    "status": "開放中",
    "cycle": "",
    "nextOpen": "",
-   "notes": "",
+   "notes": "延長受理：截止日由 2027-01-13 延長至 2027-01-21；依據國科會 2026/12/12 公告「本會116年度大批及相關專案計畫申請，延長受理期限」（因資訊系統維護調整）",
    "year": "116",
    "parent": "",
    "kind": "現行"
@@ -98103,6 +98103,130 @@
    "cycle": "",
    "nextOpen": "",
    "notes": "agy 審核（moc_grants）依據：「(一)申請時間：115年12月1日至116年2月1日止。」",
+   "year": "116",
+   "parent": "",
+   "kind": "現行"
+  },
+  {
+   "id": 48811,
+   "name": "經濟部智慧財產局補助辦理智慧財產權交流及協助產業創新活動（116年）",
+   "org": "經濟部智慧財產局",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": "2026-12-17",
+   "start": "2026-11-27",
+   "deadlineText": "2026-12-17",
+   "target": "國內依法登記成立之全國性工商團體，具執行國際智慧財產權交流、擔任溝通平台工作之經驗，並符合公告所列資格條件",
+   "targets": [
+    "民間團體"
+   ],
+   "summary": "補助辦理智慧財產權交流及協助產業創新活動；每年補助1家，受補助單位應自籌至少新臺幣30萬元，補助比率上限78.43%，補助金額上限新臺幣109萬1,000元。申請期間115年11月27日至115年12月17日，函送工作計畫書等文件至智慧財產局。",
+   "url": "https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=2&menu_id=41&news_id=124706",
+   "sourceType": "政府",
+   "firstSeen": "2026-12-17",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
+   "linkStatus": "正常",
+   "status": "開放中",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "經濟部 115/11/27 訊息公告「辦理智慧財產權交流及協助產業創新活動之補助資格條件及補助比率」",
+   "year": "116",
+   "parent": "",
+   "kind": "現行"
+  },
+  {
+   "id": 48812,
+   "name": "國科會116年度「生技醫藥核心設施平台」計畫",
+   "org": "國家科學及技術委員會生命科學研究發展處",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": "2027-02-22",
+   "start": null,
+   "deadlineText": "2027-02-22",
+   "target": "國科會專題研究計畫之受補助單位；計畫主持人與共同主持人資格須符合國科會補助專題研究計畫作業要點規定",
+   "targets": [
+    "學校/研究"
+   ],
+   "summary": "提供專業、高階之一站式技術服務及諮詢，完善生技領域研發環境；自即日起接受申請，收件截止116年2月22日（星期一），逾期不予受理；採線上申請並需備函；預計自116年5月1日開始執行。補助金額依主管機關公告。",
+   "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/44c3cd5b-ceee-4755-93e7-f5a185daf9f0?l=ch",
+   "sourceType": "國科會計畫徵求專區",
+   "firstSeen": "2026-12-17",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
+   "linkStatus": "正常",
+   "status": "開放中",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "國科會生科處頁面更新日期 2026/12/15",
+   "year": "116",
+   "parent": "",
+   "kind": "現行"
+  },
+  {
+   "id": 48813,
+   "name": "國科會116年度「性別與科技研究計畫」",
+   "org": "國家科學及技術委員會",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": "2027-03-05",
+   "start": "2026-12-15",
+   "deadlineText": "2027-03-05",
+   "target": "依國科會補助專題研究計畫作業要點規定辦理",
+   "targets": [
+    "學校/研究"
+   ],
+   "summary": "增進科技領域之性別相關議題研究，涵蓋生理性別、社會性別及多元性別族群；徵求期間115年12月15日至116年3月5日，依徵求公告備函申請；116年度計畫自116年8月1日開始執行，至多3年。經費依專題研究計畫作業要點及審查結果。",
+   "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/a573753c-3f1f-4c19-af06-66c76fa0c1d5?l=ch",
+   "sourceType": "國科會計畫徵求專區",
+   "firstSeen": "2026-12-17",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
+   "linkStatus": "正常",
+   "status": "開放中",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "",
+   "year": "116",
+   "parent": "",
+   "kind": "現行"
+  },
+  {
+   "id": 48814,
+   "name": "國科會同步徵求2027年歐盟「促進歐洲健康研究領域（ERA4Health）」跨國多邊合作計畫",
+   "org": "國家科學及技術委員會科教發展及國際合作處",
+   "level": "中央",
+   "region": "全國",
+   "regions": [
+    "全國"
+   ],
+   "deadline": "2027-01-19",
+   "start": "2026-12-16",
+   "deadlineText": "2027-01-19",
+   "target": "臺灣端計畫主持人須符合國科會補助專題研究計畫作業要點第三點規定",
+   "targets": [
+    "學校/研究"
+   ],
+   "summary": "國科會與歐盟同步徵求2027年ERA4Health跨國多邊合作計畫，申請期程以歐盟徵求網站公告為準；統一透過歐方線上平台申請，經歐盟審查成案者再向國科會申請國際合作計畫。徵求期間115年12月16日至116年1月19日（歐盟時間12:00 CET）。補助金額依主管機關公告。",
+   "url": "https://www.nstc.gov.tw/folksonomy/rfpDetail/b4e0e898-579f-4338-a8d8-a2796a3eecf5?l=ch",
+   "sourceType": "國科會計畫徵求專區",
+   "firstSeen": "2026-12-17",
+   "updated": "2026-12-17",
+   "verified": "2026-12-17",
+   "linkStatus": "正常",
+   "status": "開放中",
+   "cycle": "",
+   "nextOpen": "",
+   "notes": "學校轉知標題為「國科會與歐盟同步徵求2027年合作計畫」（含 ERA4Health 與 BrainHealth）；國科會計畫徵求專區目前列出 ERA4Health 一項",
    "year": "116",
    "parent": "",
    "kind": "現行"
