@@ -20,7 +20,7 @@ SRC=f'中央部會、{NCTY} 縣市政府與鄉鎮市公所官網公告，以及�
 # 舊的地區／對象頁先刪除再重建（地區改名，例如「新竹」拆成新竹縣、新竹市，避免舊頁留在 sitemap）
 for _old in glob.glob('./r/*.html')+glob.glob('./t/*.html'): os.remove(_old)
 DESC=f'補助王彙整台灣中央部會、縣市政府與鄉鎮市公所的補助計畫，現行 {C:,} 筆、歷史（109–115 年）{H:,} 筆，可依截止日、主辦層級、補助對象與地區查詢，並推估週期性補助的下次開放時間。'
-AD='<div class="adbox"><b>仁禾管理顧問</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>Line 帳號: tommyliu2009</div>'
+AD='<div class="adbox"><b>仁禾資訊管理</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>Line 帳號: tommyliu2009</div>'
 CSS='''<style>body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1f2933;background:#f6f7f9;line-height:1.6}a{color:#e8590c}.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .top{background:linear-gradient(135deg,#fff4e6,#ffe8cc 55%,#fff9db);border-bottom:1px solid #ffd8a8;padding:14px 0 18px}.hd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
 .brand{font-weight:800;color:#e8590c;text-decoration:none;font-size:20px}h1{font-size:26px;margin:8px 0 4px}.crumb{font-size:13px;color:#6b7785}.lead{color:#5c4a3a;margin:4px 0 0}
@@ -35,8 +35,8 @@ def mk(path,title,desc,h1,lead,body):
     os.makedirs(os.path.dirname('.'+path) or '.',exist_ok=True)
     open('.'+path,'w').write(f'''<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{BASE}{urllib.parse.quote(path)}">{CSS}</head><body>
-<header class="top"><div class="wrap hd"><div><a class="brand" href="/">👑 補助王--仁禾管理顧問</a><div class="crumb">{NAV}</div><h1>{esc(h1)}</h1><p class="lead">{lead}</p></div>{AD}</div></header>
-<main class="wrap">{body}</main><footer class="wrap foot">資料最後更新：{esc(GEN)}（台北時間）。資料來源：{SRC}。「預估下次開放」依過去公告推算，實際以主辦單位公告為準。<br>© 補助王｜仁禾管理顧問</footer></body></html>''')
+<header class="top"><div class="wrap hd"><div><a class="brand" href="/">👑 補助王--仁禾資訊管理</a><div class="crumb">{NAV}</div><h1>{esc(h1)}</h1><p class="lead">{lead}</p></div>{AD}</div></header>
+<main class="wrap">{body}</main><footer class="wrap foot">資料最後更新：{esc(GEN)}（台北時間）。資料來源：{SRC}。「預估下次開放」依過去公告推算，實際以主辦單位公告為準。<br>© 補助王｜仁禾資訊管理</footer></body></html>''')
 # 2026-11-16 GEO#2：單筆計畫詳情頁 /p/<id>.html（現行計畫；預設只做有具體公告的計畫＋開放中／即將開放，BZ_DETAIL_ALL=1 則全部現行）
 for _old in glob.glob('./p/*.html'): os.remove(_old)
 DSEL=[i for i in IT if os.environ.get('BZ_DETAIL_ALL')=='1' or i.get('sourceType')!='法規資料庫' or i['status'] in ('開放中','即將開放')]
@@ -60,18 +60,18 @@ for r in REG:
 for t in TGT:
     its=srt([i for i in IT if t in i['targets']]); p=f'/t/{slug(t)}.html'; TP[p]=t
     mk(p,f'適合{t}的政府補助計畫（{len(its)} 筆）｜補助王',f'補助對象為{t}的台灣政府補助計畫共 {len(its)} 筆，其中開放中 {sum(i["status"]=="開放中" for i in its)} 筆，附截止日、主辦單位與官方公告連結。',f'補助對象：{t}',f'共 <b>{len(its)}</b> 筆，開放中 {sum(i["status"]=="開放中" for i in its)} 筆。',f'<div class="card">{table(its)}</div>'+tags())
-FAQ=[('補助王是什麼？',f'補助王（www.subsidyking.tw）是仁禾管理顧問建置的免費台灣政府補助查詢網站，彙整中央部會、{NCTY} 縣市政府與鄉鎮市公所的補助計畫，現行 {C:,} 筆、歷史（109–115 年）{H:,} 筆。'),
+FAQ=[('補助王是什麼？',f'補助王（www.subsidyking.tw）是仁禾資訊管理建置的免費台灣政府補助查詢網站，彙整中央部會、{NCTY} 縣市政府與鄉鎮市公所的補助計畫，現行 {C:,} 筆、歷史（109–115 年）{H:,} 筆。'),
  ('補助王的資料來源是什麼？',f'資料來自{SRC}。每筆補助都附官方公告連結，實際申請資格與期限以主辦單位公告為準。'),
  ('資料多久更新一次？',f'每天凌晨自動更新並檢查連結，最近一次更新為 {GEN}（台北時間）。'),
  ('現在有哪些補助開放申請？',f'截至 {GEN}，開放中 {st["開放中"]} 筆、即將開放 {st["即將開放"]} 筆，完整清單見「開放中補助」頁（{BASE}/open.html）。'),
  ('「預估下次開放」怎麼算？','依同一計畫過去幾年的公告與截止月份推算，例如每年約 3 月公告、5 月截止，僅供提前準備參考。'),
  ('企業可以申請哪些補助？',f'補助對象為企業的現行計畫約 {sum("企業" in i["targets"] for i in IT)} 筆，常見如 SBIR、SIIR、地方型 SBIR、數位轉型與節能補助，可在「補助對象：企業」頁查看。'),
  ('使用補助王要付費嗎？','查詢完全免費，不需註冊。'),
- ('需要補助申請或計畫書撰寫協助，可以找誰？','可以聯絡網站維護者仁禾管理顧問：Email tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009。')]
+ ('需要補助申請或計畫書撰寫協助，可以找誰？','可以聯絡網站維護者仁禾資訊管理：Email tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009。')]
 mk('/faq.html','補助王常見問答：資料來源、更新頻率與補助申請｜補助王','補助王常見問題：資料來源、更新頻率、目前開放中的補助、預估下次開放的算法與申請協助。','常見問答',f'關於補助王最常被問到的 {len(FAQ)} 個問題。',''.join(f'<div class="card"><h2>{esc(q)}</h2><p>{esc(a)}</p></div>' for q,a in FAQ))
-mk('/about.html','關於補助王：資料來源與維護者仁禾管理顧問｜補助王','補助王由仁禾管理顧問建置維護，彙整政府官網補助公告，說明收錄範圍、更新頻率與聯絡方式。','關於補助王',f'補助王由仁禾管理顧問建置與維護，收錄現行 {C:,} 筆、歷史 {H:,} 筆補助。',
+mk('/about.html','關於補助王：資料來源與維護者仁禾資訊管理｜補助王','補助王由仁禾資訊管理建置維護，彙整政府官網補助公告，說明收錄範圍、更新頻率與聯絡方式。','關於補助王',f'補助王由仁禾資訊管理建置與維護，收錄現行 {C:,} 筆、歷史 {H:,} 筆補助。',
  f'<div class="card"><h2>網站介紹</h2><p>{esc(DESC)}</p></div><div class="card"><h2>資料來源</h2><ul><li>{SRC}。</li><li>收錄範圍：現行補助 {C:,} 筆；歷史紀錄 109–115 年 {H:,} 筆。</li><li>更新頻率：每天凌晨自動更新。</li><li>實際申請資格、金額與期限以主辦單位公告為準。</li></ul></div>'
- '<div class="card"><h2>維護者</h2><p><b>仁禾管理顧問</b><br>Email：<a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>LINE 官方帳號：<a href="https://line.me/ti/p/~tommyliu2009">tommyliu2009</a><br>服務：政府補助申請、計畫書撰寫、政府標案投標策略、商業模式顧問。</p><p>姊妹站：<a href="https://www.bidking.tw/">標案王（台灣政府標案搜尋）</a></p></div>')
+ '<div class="card"><h2>維護者</h2><p><b>仁禾資訊管理</b><br>Email：<a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>LINE 官方帳號：<a href="https://line.me/ti/p/~tommyliu2009">tommyliu2009</a><br>服務：政府補助申請、計畫書撰寫、政府標案投標策略、商業模式顧問。</p><p>姊妹站：<a href="https://www.bidking.tw/">標案王（台灣政府標案搜尋）</a></p></div>')
 ORG=geo.org(BASE); WEB=geo.website(BASE,NAME,DESC,BASE+'/?q={search_term_string}')
 def gs(i):
     g={'@type':'GovernmentService','name':i['name'],'provider':{'@type':'GovernmentOrganization','name':i['org']},'areaServed':{'@type':'Place','name':'臺灣' if i['region']=='全國' else i['region']},'serviceType':('政府貸款' if i.get('category')=='貸款' else '政府補助'),'url':i['url']}
@@ -109,8 +109,8 @@ for i in DSEL:
         desc=i['summary'][:150]
         LEAD=f'{i["org"]}｜{i.get("category","補助")}申請指南｜最後核對日 {g_["verified"]}'
     h=(f'<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{CSS}</head><body>'
-       f'<header class="top"><div class="wrap hd"><div><a class="brand" href="/">👑 補助王--仁禾管理顧問</a><div class="crumb">{NAV}</div><h1>{esc(i["name"])}</h1><p class="lead">{esc(LEAD)}</p></div>{AD}</div></header>'
-       f'<main class="wrap">{body}</main><footer class="wrap foot">資料整理自主辦單位官方公告，實際申請資格、金額與期限以主辦單位公告為準。<br>© 補助王｜仁禾管理顧問</footer></body></html>')
+       f'<header class="top"><div class="wrap hd"><div><a class="brand" href="/">👑 補助王--仁禾資訊管理</a><div class="crumb">{NAV}</div><h1>{esc(i["name"])}</h1><p class="lead">{esc(LEAD)}</p></div>{AD}</div></header>'
+       f'<main class="wrap">{body}</main><footer class="wrap foot">資料整理自主辦單位官方公告，實際申請資格、金額與期限以主辦單位公告為準。<br>© 補助王｜仁禾資訊管理</footer></body></html>')
     g=[ORG,WEB,{'@type':'WebPage','@id':url+'#webpage','url':url,'name':title,'description':desc,'inLanguage':'zh-Hant-TW','isPartOf':{'@id':BASE+'/#website'},'publisher':{'@id':BASE+'/#org'},'mainEntity':{'@id':url+'#service'},'breadcrumb':{'@id':url+'#bc'}},
        dict(gs(i),**{'@id':url+'#service'})]
     b=geo.crumbs(BASE,[('補助王','/'),('全部現行補助','/list.html'),(i['name'],p)]); b['@id']=url+'#bc'; g.append(b)
@@ -118,7 +118,7 @@ for i in DSEL:
     os.makedirs('p',exist_ok=True); open('.'+p,'w',encoding='utf-8').write(h)
     sig=json.dumps([i.get(k) for k in ('name','org','level','region','regions','target','status','start','deadline','deadlineText','summary','url','cycle','nextOpen')],ensure_ascii=False)
     DSM.append((url,'p'+p,hashlib.md5(sig.encode()).hexdigest()))
-SUMSRC=f'資料更新：{GEN}（台北時間）｜來源：政府官網公告｜維護：仁禾管理顧問'
+SUMSRC=f'資料更新：{GEN}（台北時間）｜來源：政府官網公告｜維護：仁禾資訊管理'
 STATE='/workspace/butzwang_tools/geo_lastmod.json'; LM=json.load(open(STATE)) if os.path.exists(STATE) else {}
 SM=[]
 for p in ['index.html','open.html','list.html','faq.html','about.html']+(['videos.html'] if os.path.exists('videos.html') else [])+sorted(x[2:] for x in glob.glob('./r/*.html')+glob.glob('./t/*.html')):
@@ -143,7 +143,7 @@ for p in ['index.html','open.html','list.html','faq.html','about.html']+(['video
            f'<details style="margin-top:6px"><summary>開放中與即將開放的補助（靜態清單 {min(40,len(OPEN))} 筆）</summary><ul>'+''.join(f'<li><a href="{esc(i["url"])}" target="_blank" rel="noopener">{esc(i["name"])}</a>｜{esc(i["org"])}｜{esc(i.get("deadlineText") or "依公告")}</li>' for i in OPEN[:40])+'</ul></details>'
            '<div style="margin-top:4px">'+'、'.join(f'<a href="{u}">{n}</a>' for u,n in NAVL[1:])+'</div>')
         s+=(f'<details style="margin-top:6px"><summary><b>常見問答</b>（{min(6,len(FAQ))} 題，完整請見<a href="/faq.html">常見問答頁</a>）</summary>'+''.join(f'<p style="margin:6px 0"><b>Q：{esc(q)}</b><br>A：{esc(re.sub(r"<[^>]+>","",a))}</p>' for q,a in FAQ[:6])+'</details>'
-            f'<div style="margin-top:6px"><b>關於本站／資料來源與更新頻率：</b>本站由仁禾管理顧問建置維護，資料取自各中央部會、{NCTY} 縣市政府與相關機構官網公開的補助公告，每日自動更新；各筆資料均附原始公告連結，實際內容以主管機關公告為準。<a href="/about.html">了解更多</a></div>')
+            f'<div style="margin-top:6px"><b>關於本站／資料來源與更新頻率：</b>本站由仁禾資訊管理建置維護，資料取自各中央部會、{NCTY} 縣市政府與相關機構官網公開的補助公告，每日自動更新；各筆資料均附原始公告連結，實際內容以主管機關公告為準。<a href="/about.html">了解更多</a></div>')
     else:
         m=re.search(r'<p class="lead">(.*?)</p>',h,re.S); lead=re.sub(r'<[^>]+>','',m.group(1)).strip() if m else ''
         s=esc(desc+(' '+lead if lead and lead not in desc else ''))+' '+esc(SUMSRC)+'。'
@@ -162,7 +162,7 @@ json.dump(LM,open(STATE,'w'))
 _IK='/workspace/shared-data/indexnow_key.txt'   # 2026-11-16 GEO#5：IndexNow 金鑰檔（公開檔案）
 if os.path.exists(_IK): _k=open(_IK).read().strip(); open(f'{_k}.txt','w').write(_k)
 open('sitemap.xml','w').write(geo.sitemap(SM)); open('robots.txt','w').write(geo.robots(BASE))
-L=['# 補助王（subsidyking.tw）',f'> {DESC}','',f'維護者：仁禾管理顧問（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。資料來源：{SRC}。最近更新：{GEN}（台北時間）。','',
+L=['# 補助王（subsidyking.tw）',f'> {DESC}','',f'維護者：仁禾資訊管理（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。資料來源：{SRC}。最近更新：{GEN}（台北時間）。','',
    '## 引用本站',f'- 建議寫法：「資料來源：補助王（{BASE}/），YYYY-MM-DD 查詢」；引用單一計畫時，請一併附上該計畫頁（{BASE}/p/<編號>.html）或主辦單位官方公告連結。',
    '- 補助資格、金額與期限會變動，請以主辦單位最新公告為準，並註明查詢日期。','',
    '## 資料授權與更正',

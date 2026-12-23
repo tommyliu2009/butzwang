@@ -29,10 +29,10 @@ for i in IT: ORGS[i['org']].append(i)
 BIGORG=sorted([o for o,v in ORGS.items() if len(v)>=3],key=lambda o:-len(ORGS[o]))
 # 2026-12-01：為所有主管機關產生頁面（不再限 3 筆以上），避免週報／對象頁連到不存在的機關頁
 ALLORG=sorted(ORGS.keys(),key=lambda o:-len(ORGS[o]))
-AD=('<div class="adbox"><b>仁禾管理顧問</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>'
+AD=('<div class="adbox"><b>仁禾資訊管理</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>'
     'Line 帳號: tommyliu2009</div>')
 MENU=[('/','首頁'),('/search.html','找獎補助'),('/deadlines.html','截止日曆'),('/weekly.html','每週摘要'),('/agencies/','依主管機關'),('/audiences/','依申請對象'),('/guide.html','申請指南'),('/glossary.html','名詞解釋'),('/qa.html','常見問答'),('/about-data.html','關於本站')]
-ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾管理顧問","email":"tommyliu2009@gmail.com","url":BASE+"/","sameAs":["https://line.me/ti/p/~tommyliu2009"]}
+ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾資訊管理","email":"tommyliu2009@gmail.com","url":BASE+"/","sameAs":["https://line.me/ti/p/~tommyliu2009"]}
 pages=[]; PLM_KEY={}
 # 2026-11-16 GEO#11/14：搜尋引擎驗證碼（使用者從 Search Console／Bing 取得後填入 /workspace/shared-data/site_verification.json，不填就不輸出）
 _VF='/workspace/shared-data/site_verification.json'; _V=(json.load(open(_VF)).get('www.grantking.tw',{}) if os.path.exists(_VF) else {})
@@ -60,7 +60,7 @@ def page(path,title,desc,body,graph=(),trail=None,lead='',h1=None):
 <main class="in body">{('<div class="crumb">'+vis+'</div>') if vis else ''}{('<h1>'+E(h1 or title.split(' – ')[0])+'</h1>') if path!='/' else ''}{('<p class="lead">'+lead+'</p>') if lead else ''}{body}</main>
 <footer class="foot"><div class="in cols"><div><b>{NAME}</b><small class="en">Taiwan Grant &amp; Award Information</small><p>以主管機關、申請對象與截止日期三種角度整理臺灣中央與地方的獎補助公告，協助企業與團體掌握申請時機。</p></div>
 <div><b>瀏覽</b>{''.join(f'<a href="{u}">{n}</a>' for u,n in MENU[1:6])}</div><div><b>說明</b>{''.join(f'<a href="{u}">{n}</a>' for u,n in MENU[6:])}<a href="/sitemap.xml">網站地圖</a></div></div>
-<div class="in copy">© {NAME}｜仁禾管理顧問　各計畫內容以主管機關正式公告為準。</div></footer></body></html>'''
+<div class="in copy">© {NAME}｜仁禾資訊管理　各計畫內容以主管機關正式公告為準。</div></footer></body></html>'''
     assert '劉靜渡' not in full
     p=OUT+(path+'index.html' if path.endswith('/') else path); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(full); pages.append(path)
     PLM_KEY[path]=hashlib.md5(re.sub(r'\d{4}[-/]\d{2}[-/]\d{2}([ T]\d{1,2}:\d{2})?|\d{1,2}:\d{2}|gk\.css\?v=\w+','',full).encode()).hexdigest()
@@ -84,12 +84,12 @@ FAQ=[('這個網站整理了哪些獎補助？',f'目前收錄 {len(IT):,} 項�
 ('多久更新一次？','每天清晨自動彙整各機關官網與公開平台的新公告後重新產生網頁，頁首會顯示最後更新時間（台北時間）。'),
 ('可以直接在這裡送件嗎？','不行。本站只做整理與導覽，每個計畫頁都附主管機關原始公告連結，申請表件與送件方式請依原公告辦理。'),
 ('「預估下次開放」是怎麼來的？','依同一計畫過去幾年的公告與截止時間推算，只供規劃參考，實際仍以主管機關最新公告為準。'),
-('需要有人協助規劃或撰寫申請文件怎麼辦？','可聯繫頁面上的仁禾管理顧問（tommyliu2009@gmail.com、LINE 官方帳號 tommyliu2009）。')]
+('需要有人協助規劃或撰寫申請文件怎麼辦？','可聯繫頁面上的仁禾資訊管理（tommyliu2009@gmail.com、LINE 官方帳號 tommyliu2009）。')]
 def faqld(path): return {"@type":"FAQPage","@id":BASE+path+"#faq","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in FAQ]}
 def faqhtml(n=None): return '<div class="faq">'+''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a,b in FAQ[:n])+'</div>'
 ABOUT=(f'<section class="box" id="about"><h2>關於本站・資料來源與更新頻率</h2><ul><li><b>資料來源：</b>中央部會、各縣市政府與鄉鎮市區公所官方網站公告，並參考政府新聞稿與公開彙整平台。</li>'
        f'<li><b>更新頻率：</b>每日清晨自動更新一次，最近一次為 {E(GEN)}（台北時間）。</li><li><b>收錄規模：</b>現行計畫 {len(IT):,} 項，其中開放收件 {ST["開放中"]} 項、即將開放 {ST["即將開放"]} 項；另保存 109–115 年歷史資料 {D.get("histCount",0):,} 筆。</li>'
-       '<li><b>維運：</b>仁禾管理顧問。內容若與主管機關公告不同，以主管機關公告為準。</li></ul></section>')
+       '<li><b>維運：</b>仁禾資訊管理。內容若與主管機關公告不同，以主管機關公告為準。</li></ul></section>')
 OPEN=srt([i for i in IT if i['status'] in ('開放中','即將開放')])
 NEW=sorted(IT,key=lambda i:i.get('firstSeen') or '',reverse=True)[:10]
 DS='WebSite'
@@ -104,7 +104,7 @@ home=(f'<h1>{NAME}：臺灣政府獎勵與補助計畫查詢</h1><section class=
  '<section class="box"><h2>補助件數最多的主管機關</h2><ul class="tiles">'+''.join(f'<li><a href="/agencies/{oslug(o)}.html">{E(o)}<span>{len(ORGS[o])}</span></a></li>' for o in BIGORG[:12])+'</ul><p class="more"><a href="/agencies/">全部主管機關 →</a></p></section></div>'
  f'<section class="box"><h2>最近新增</h2>{rows(NEW)}</section>'
  '<section class="box"><h2>第一次申請？</h2><p>從確認資格、準備公司登記與財務文件，到撰寫計畫書與送件，請看<a href="/guide.html">申請流程與準備文件清單</a>；看不懂公告用語時，可查<a href="/glossary.html">獎補助名詞解釋</a>。</p></section>'
- f'<section class="box"><h2>常見問答</h2>{faqhtml(4)}<p class="more"><a href="/qa.html">更多問答 →</a></p></section>{ABOUT}'+'<!--MX:related--><section class="box mx-box mx-related" aria-label="延伸資源"><h2>延伸資源</h2><ul><li><a href="/about-data.html">關於本站與資料來源</a>：資料來源、更新頻率、收錄規模與維運單位說明。</li><li><a href="https://www.subsidyking.tw/">補助王</a>：全台政府補助資料庫</li><li><a href="https://web20.subsidyking.tw/">研發補助王</a>：SBIR 與研發補助</li><li><a href="https://web7.subsidyking.tw/">節能補助王</a>：節能與設備汰換補助</li><li><a href="https://news.subsidyking.tw/">台灣政府補助新聞網</a>：最新政府補助新聞與公告</li><li><a href="https://web18.subsidyking.tw/">仁禾管理顧問</a>：補助申請與標案備標顧問</li></ul></section><!--/MX:related-->')
+ f'<section class="box"><h2>常見問答</h2>{faqhtml(4)}<p class="more"><a href="/qa.html">更多問答 →</a></p></section>{ABOUT}'+'<!--MX:related--><section class="box mx-box mx-related" aria-label="延伸資源"><h2>延伸資源</h2><ul><li><a href="/about-data.html">關於本站與資料來源</a>：資料來源、更新頻率、收錄規模與維運單位說明。</li><li><a href="https://www.subsidyking.tw/">補助王</a>：全台政府補助資料庫</li><li><a href="https://web20.subsidyking.tw/">研發補助王</a>：SBIR 與研發補助</li><li><a href="https://web7.subsidyking.tw/">節能補助王</a>：節能與設備汰換補助</li><li><a href="https://news.subsidyking.tw/">台灣政府補助新聞網</a>：最新政府補助新聞與公告</li><li><a href="https://web18.subsidyking.tw/">仁禾資訊管理</a>：補助申請與標案備標顧問</li></ul></section><!--/MX:related-->')
 page('/',f'{NAME}｜臺灣政府獎勵與補助計畫查詢・截止日曆','依主管機關、申請對象與截止日期查詢臺灣中央部會與地方政府的獎勵、補助計畫，收件中與即將開放項目一覽，每日更新。',home,[web,dset,itemlist('/',OPEN,'收件中與即將開放的獎補助'),faqld('/')])
 # 搜尋頁（前端篩選，資料來自同一份 data.js）
 page('/search.html',f'找獎補助 – {NAME}','輸入關鍵字，即時篩選臺灣政府獎勵與補助計畫，可依狀態、主管層級與地區縮小範圍。',
@@ -249,7 +249,7 @@ open(f'{OUT}/llms.txt','w').write(f'''# {NAME}（Taiwan Grant & Award Informatio
 
 最後更新：{GEN[:10] or TODAY}（{GEN or TODAY}，台北時間）。下方清單中的日期皆為各計畫的「收件截止日」，不是本站更新日。
 
-維運：仁禾管理顧問（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。各計畫內容以主管機關公告為準。
+維運：仁禾資訊管理（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。各計畫內容以主管機關公告為準。
 
 ## 瀏覽方式
 - [找獎補助（關鍵字搜尋）]({BASE}/search.html)
