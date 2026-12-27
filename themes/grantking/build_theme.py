@@ -32,7 +32,7 @@ ALLORG=sorted(ORGS.keys(),key=lambda o:-len(ORGS[o]))
 AD=('<div class="adbox"><b>仁禾資訊管理</b><br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>'
     'Line 帳號: tommyliu2009</div>')
 MENU=[('/','首頁'),('/search.html','找獎補助'),('/deadlines.html','截止日曆'),('/weekly.html','每週摘要'),('/agencies/','依主管機關'),('/audiences/','依申請對象'),('/guide.html','申請指南'),('/glossary.html','名詞解釋'),('/qa.html','常見問答'),('/about-data.html','關於本站')]
-ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾資訊管理","email":"tommyliu2009@gmail.com","url":BASE+"/","sameAs":["https://line.me/ti/p/~tommyliu2009"]}
+ORGJ={"@type":"Organization","@id":BASE+"/#publisher","name":"仁禾資訊管理","email":"tommyliu2009@gmail.com","url":BASE+"/"}
 pages=[]; PLM_KEY={}
 # 2026-11-16 GEO#11/14：搜尋引擎驗證碼（使用者從 Search Console／Bing 取得後填入 /workspace/shared-data/site_verification.json，不填就不輸出）
 _VF='/workspace/shared-data/site_verification.json'; _V=(json.load(open(_VF)).get('www.grantking.tw',{}) if os.path.exists(_VF) else {})
@@ -78,26 +78,26 @@ os.makedirs(OUT,exist_ok=True)
 for f in ('gk.css','og.png'): shutil.copy2(f'{H}/{f}',f'{OUT}/{f}')
 shutil.copy2(f'{SRC}/data.js',f'{OUT}/data.js')
 open(f'{OUT}/CNAME','w').write('www.grantking.tw\n')
-FAQ=[('這個網站整理了哪些獎補助？',f'目前收錄 {len(IT):,} 項仍可查詢的獎勵與補助計畫，主辦單位涵蓋中央各部會、直轄市與縣市政府，以及鄉鎮市區公所。'),
+FAQ=[('這個網站整理了哪些獎補助？',f'目前收錄 {len(IT):} 項仍可查詢的獎勵與補助計畫，主辦單位涵蓋中央各部會、直轄市與縣市政府，以及鄉鎮市區公所。'),
 ('我要怎麼找到符合自己條件的計畫？','可以從「依申請對象」選擇企業、民間團體、學校或個人，再從「依主管機關」縮小範圍；想掌握時程則看「截止日曆」，依月份排列各計畫的收件截止日。'),
 ('狀態欄的「開放中」「即將開放」「常態性/依公告」代表什麼？','開放中表示目前在收件期間；即將開放表示已公告但尚未開始收件；常態性/依公告表示全年受理或尚未公布明確時程，需留意主管機關公告。'),
 ('多久更新一次？','每天清晨自動彙整各機關官網與公開平台的新公告後重新產生網頁，頁首會顯示最後更新時間（台北時間）。'),
 ('可以直接在這裡送件嗎？','不行。本站只做整理與導覽，每個計畫頁都附主管機關原始公告連結，申請表件與送件方式請依原公告辦理。'),
 ('「預估下次開放」是怎麼來的？','依同一計畫過去幾年的公告與截止時間推算，只供規劃參考，實際仍以主管機關最新公告為準。'),
-('需要有人協助規劃或撰寫申請文件怎麼辦？','可聯繫頁面上的仁禾資訊管理（tommyliu2009@gmail.com、LINE 官方帳號 tommyliu2009）。')]
+('需要有人協助規劃或撰寫申請文件怎麼辦？','可聯繫頁面上的仁禾資訊管理（tommyliu2009@gmail.com、Line 帳號: tommyliu2009）。')]
 def faqld(path): return {"@type":"FAQPage","@id":BASE+path+"#faq","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in FAQ]}
 def faqhtml(n=None): return '<div class="faq">'+''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a,b in FAQ[:n])+'</div>'
 ABOUT=(f'<section class="box" id="about"><h2>關於本站・資料來源與更新頻率</h2><ul><li><b>資料來源：</b>中央部會、各縣市政府與鄉鎮市區公所官方網站公告，並參考政府新聞稿與公開彙整平台。</li>'
-       f'<li><b>更新頻率：</b>每日清晨自動更新一次，最近一次為 {E(GEN)}（台北時間）。</li><li><b>收錄規模：</b>現行計畫 {len(IT):,} 項，其中開放收件 {ST["開放中"]} 項、即將開放 {ST["即將開放"]} 項；另保存 109–115 年歷史資料 {D.get("histCount",0):,} 筆。</li>'
+       f'<li><b>更新頻率：</b>每日清晨自動更新一次，最近一次為 {E(GEN)}（台北時間）。</li><li><b>收錄規模：</b>現行計畫 {len(IT):} 項，其中開放收件 {ST["開放中"]} 項、即將開放 {ST["即將開放"]} 項；另保存 109–115 年歷史資料 {D.get("histCount",0):} 筆。</li>'
        '<li><b>維運：</b>仁禾資訊管理。內容若與主管機關公告不同，以主管機關公告為準。</li></ul></section>')
 OPEN=srt([i for i in IT if i['status'] in ('開放中','即將開放')])
 NEW=sorted(IT,key=lambda i:i.get('firstSeen') or '',reverse=True)[:10]
 DS='WebSite'
 web={"@type":"WebSite","@id":BASE+"/#site","url":BASE+"/","name":NAME,"alternateName":"Taiwan Grant & Award Information","inLanguage":"zh-Hant-TW","publisher":{"@id":BASE+"/#publisher"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":BASE+"/search.html?k={search_term_string}"},"query-input":"required name=search_term_string"}}
-dset={"@type":"Dataset","@id":BASE+"/#dataset","name":"臺灣公部門獎補助計畫目錄","description":f"整理臺灣中央與地方政府獎勵、補助計畫 {len(IT):,} 項，含主管機關、申請對象、收件截止日與狀態，每日更新。","url":BASE+"/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":True,"creator":{"@id":BASE+"/#publisher"},"dateModified":TODAY,"spatialCoverage":"臺灣","keywords":["獎補助","政府補助","獎勵計畫","補助申請"]}
+dset={"@type":"Dataset","@id":BASE+"/#dataset","name":"臺灣公部門獎補助計畫目錄","description":f"整理臺灣中央與地方政府獎勵、補助計畫 {len(IT):} 項，含主管機關、申請對象、收件截止日與狀態，每日更新。","url":BASE+"/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":True,"creator":{"@id":BASE+"/#publisher"},"dateModified":TODAY,"spatialCoverage":"臺灣","keywords":["獎補助","政府補助","獎勵計畫","補助申請"]}
 aud_counts=collections.Counter(t for i in IT for t in i.get('targets',[]))
 home=(f'<h1>{NAME}：臺灣政府獎勵與補助計畫查詢</h1><section class="band"><form action="/search.html"><label>快速搜尋獎補助</label><input name="k" placeholder="輸入關鍵字，例如：數位轉型、文化、青年創業"><button>搜尋</button></form></section>'
- f'<section class="kpi"><div><b>{ST["開放中"]}</b>項 收件中</div><div><b>{ST["即將開放"]}</b>項 即將開放</div><div><b>{len(ORGS)}</b>個 主管機關分類</div><div><b>{len(IT):,}</b>項 現行計畫</div></section>'
+ f'<section class="kpi"><div><b>{ST["開放中"]}</b>項 收件中</div><div><b>{ST["即將開放"]}</b>項 即將開放</div><div><b>{len(ORGS)}</b>個 主管機關分類</div><div><b>{len(IT):}</b>項 現行計畫</div></section>'
  f'<p class="lead">{NAME}以「誰主辦、誰能申請、何時截止」三個角度，整理臺灣中央與地方政府的獎勵與補助公告，每天更新一次。</p>'
  f'<section class="box"><h2>收件中與即將開放</h2>{rows(OPEN[:15])}<p class="more"><a href="/deadlines.html">查看完整截止日曆 →</a></p></section>'
  '<div class="two"><section class="box"><h2>依申請對象瀏覽</h2><ul class="tiles">'+''.join(f'<li><a href="/audiences/{AUD[k][0]}.html">{AUD[k][1]}<span>{aud_counts[k]}</span></a></li>' for k in AUD if aud_counts[k])+'</ul></section>'
@@ -245,11 +245,11 @@ for _p in pages:
 if not DRY: json.dump(_LM,open(_LMF,'w'))
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{(_LM.get(p) or [0,TODAY])[1]}</lastmod></url>\n' for p in pages)+'</urlset>\n')
 open(f'{OUT}/llms.txt','w').write(f'''# {NAME}（Taiwan Grant & Award Information，www.grantking.tw）
-> 臺灣公部門獎勵與補助計畫目錄：以主管機關、申請對象與截止日期整理中央部會、縣市政府與鄉鎮市區公所的公告，現行 {len(IT):,} 項，每日清晨更新（最近：{GEN}，台北時間）。
+> 臺灣公部門獎勵與補助計畫目錄：以主管機關、申請對象與截止日期整理中央部會、縣市政府與鄉鎮市區公所的公告，現行 {len(IT):} 項，每日清晨更新（最近：{GEN}，台北時間）。
 
 最後更新：{GEN[:10] or TODAY}（{GEN or TODAY}，台北時間）。下方清單中的日期皆為各計畫的「收件截止日」，不是本站更新日。
 
-維運：仁禾資訊管理（tommyliu2009@gmail.com，LINE 官方帳號：tommyliu2009）。各計畫內容以主管機關公告為準。
+維運：仁禾資訊管理（tommyliu2009@gmail.com，Line 帳號: tommyliu2009）。各計畫內容以主管機關公告為準。
 
 ## 瀏覽方式
 - [找獎補助（關鍵字搜尋）]({BASE}/search.html)
@@ -268,5 +268,5 @@ open(f'{OUT}/llms.txt','w').write(f'''# {NAME}（Taiwan Grant & Award Informatio
 
 ## 目前收件中（節錄，日期為收件截止日）
 '''+''.join(f'- [{i["name"]}]({BASE}/grants/{i["id"]}.html)：{i["org"]}，收件截止 {i.get("deadlineText") or "依公告"}\n' for i in OPEN[:30]))
-open(f'{OUT}/llms-full.txt','w').write(f"# {NAME} 完整計畫清單（www.grantking.tw）\n> 現行 {len(IT):,} 項，最後更新 {GEN or TODAY}（台北時間）；各項「截止」為收件截止日。各計畫以主管機關公告為準。\n\n"+''.join(f"## {i['name']}\n- 頁面：{BASE}/grants/{i['id']}.html\n- 主管機關：{i['org']}（{i['level']}，{i['region']}）\n- 狀態：{i['status']}；截止：{i.get('deadlineText') or '依公告'}\n- 申請對象：{i.get('target') or '依公告'}\n- 摘要：{URLRE.sub('',summ(i))}\n\n" for i in srt(IT)))
+open(f'{OUT}/llms-full.txt','w').write(f"# {NAME} 完整計畫清單（www.grantking.tw）\n> 現行 {len(IT):} 項，最後更新 {GEN or TODAY}（台北時間）；各項「截止」為收件截止日。各計畫以主管機關公告為準。\n\n"+''.join(f"## {i['name']}\n- 頁面：{BASE}/grants/{i['id']}.html\n- 主管機關：{i['org']}（{i['level']}，{i['region']}）\n- 狀態：{i['status']}；截止：{i.get('deadlineText') or '依公告'}\n- 申請對象：{i.get('target') or '依公告'}\n- 摘要：{URLRE.sub('',summ(i))}\n\n" for i in srt(IT)))
 print(f'{NAME}：產生 {len(pages)} 頁，改寫摘要使用 {sum(1 for i in IT if str(i["id"]) in CACHE)}/{len(IT)} 筆 → {OUT}'+('（dry-run）' if DRY else ''))

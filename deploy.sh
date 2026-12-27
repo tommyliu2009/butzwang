@@ -25,6 +25,8 @@ python3 build_geo.py || echo "GEO 優化（JSON-LD／靜態清單／llms.txt／s
 python3 /workspace/shared-data/export_subsidies.py "$CSV" || echo "共用補助檔產生失敗（下游會退回直接讀 CSV）"
 python3 /workspace/shared-data/ga_inject.py . || echo "⚠️ GA 程式碼補入或檢查有問題，請看上面訊息"   # GA4：所有頁面 <head> 補 gtag（2026-10-18）
 python3 /workspace/shared-data/matrix/matrix_apply.py . || { [ $? -eq 2 ] && { echo "⛔ 聯智↔仁禾隔離檢查失敗，中止部署" >&2; exit 1; }; echo "⚠️ 矩陣區塊產生有問題（不影響部署）"; }   # 矩陣網站：相關網站、延伸閱讀、問診、GEO（2026-10-24）
+python3 compliance_fix.py . || { echo "⛔ 合規修正失敗，中止部署" >&2; exit 1; }   # 2026-12-28：移除 LINE 官方帳號個人連結，改三行純文字
+python3 predeploy_check.py . || { echo "⛔ 部署前防呆檢查失敗，中止部署" >&2; exit 1; }   # 2026-12-28
 # 再次確認沒有私人資料
 # 2026-11-15：「使用者」「日報」「紀錄檔」只會在備註欄出現，build_site.py 已在備註欄過濾；正式名稱如「長期照顧服務使用者自付額補助」不再誤擋
 if grep -Eq 'GetGrant|週期性補助預測|彙整報告|20260920|drive\.google|docs\.google|user_files' data.json data.js data_hist_*.js; then

@@ -150,6 +150,20 @@ for r in rows:
     for k, v in list(r.items()):
         if not isinstance(v, str): continue
         r[k] = scrub(v) if k == 'notes' else scrub(v, STRONG, paren=False)
+
+# 2026-12-28：內部審核標記與工作紀錄字眼不得出現在公開欄位（Claude 內容核實報告）
+AGY_NOTE = re.compile(r'agy\s*審核（[^）]*）依據：「(.*?)」', re.S)
+WORKLOG = re.compile(r'(?:^|(?<=[；;。]))\s*(?:官方)?已核對[^；;。]*[；;。]?|\d{4}-\d{2}-\d{2}核實|\d{2,3}/\d{1,2}/\d{1,2}\s*核實：|核實\d{3,4}：')
+def clean_internal(v):
+    if not v: return v
+    v = AGY_NOTE.sub(lambda m: '官方公告：' + m.group(1).strip(), v)
+    v = v.replace('盒子無法開原頁驗證', '')
+    v = WORKLOG.sub('', v)
+    v = re.sub(r'[；;、，,\s]*亦見\s*$', '', v)
+    return v.strip(' ；;')
+for r in rows:
+    for k in ('notes', 'summary', 'nextOpen', 'cycle'):
+        if isinstance(r.get(k), str): r[k] = clean_internal(r[k])
     if r['url'] and STRONG.search(r['url']): r['url'] = ''
     assert not (r['notes'] and PRIVATE.search(r['notes'])), r['name']
     assert not any(isinstance(v, str) and STRONG.search(v) for v in r.values()), r['name']
