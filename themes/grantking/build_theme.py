@@ -105,7 +105,7 @@ home=(f'<h1>{NAME}：臺灣政府獎勵與補助計畫查詢</h1><section class=
  f'<section class="box"><h2>最近新增</h2>{rows(NEW)}</section>'
  '<section class="box"><h2>第一次申請？</h2><p>從確認資格、準備公司登記與財務文件，到撰寫計畫書與送件，請看<a href="/guide.html">申請流程與準備文件清單</a>；看不懂公告用語時，可查<a href="/glossary.html">獎補助名詞解釋</a>。</p></section>'
  f'<section class="box"><h2>常見問答</h2>{faqhtml(4)}<p class="more"><a href="/qa.html">更多問答 →</a></p></section>{ABOUT}'+'<!--MX:related--><section class="box mx-box mx-related" aria-label="延伸資源"><h2>延伸資源</h2><ul><li><a href="/about-data.html">關於本站與資料來源</a>：資料來源、更新頻率、收錄規模與維運單位說明。</li><li><a href="https://www.subsidyking.tw/">補助王</a>：全台政府補助資料庫</li><li><a href="https://web20.subsidyking.tw/">研發補助王</a>：SBIR 與研發補助</li><li><a href="https://web7.subsidyking.tw/">節能補助王</a>：節能與設備汰換補助</li><li><a href="https://news.subsidyking.tw/">台灣政府補助新聞網</a>：最新政府補助新聞與公告</li><li><a href="https://web18.subsidyking.tw/">仁禾資訊管理</a>：補助申請與標案備標顧問</li></ul></section><!--/MX:related-->')
-page('/',f'{NAME}｜臺灣政府獎勵與補助計畫查詢・截止日曆','依主管機關、申請對象與截止日期查詢臺灣中央部會與地方政府的獎勵、補助計畫，收件中與即將開放項目一覽，每日更新。',home,[web,dset,itemlist('/',OPEN,'收件中與即將開放的獎補助'),faqld('/')])
+page('/',f'{NAME}｜臺灣政府獎勵與補助計畫查詢・截止日曆','獎補助資訊網是一份臺灣公部門獎勵與補助公告的目錄，從主管機關、申請對象、收件截止日三個角度編排，涵蓋中央部會、縣市政府與鄉鎮市區公所。可依截止日曆、每週摘要與對象分類瀏覽，每一筆都附原始公告連結，方便核對資格與送件時程。',home,[web,dset,itemlist('/',OPEN,'收件中與即將開放的獎補助'),faqld('/')])
 # 搜尋頁（前端篩選，資料來自同一份 data.js）
 page('/search.html',f'找獎補助 – {NAME}','輸入關鍵字，即時篩選臺灣政府獎勵與補助計畫，可依狀態、主管層級與地區縮小範圍。',
  '<div class="sbar"><input id="k" placeholder="關鍵字"><select id="st"><option value="">全部狀態</option><option>開放中</option><option>即將開放</option><option>常態性/依公告</option><option>已截止</option></select><select id="lv"><option value="">全部層級</option><option>中央</option><option>縣市</option><option>鄉鎮市</option><option>民間/其他</option></select></div><p id="n" class="sm"></p><table class="gt"><thead><tr><th>狀態</th><th>計畫名稱</th><th class="m-hide">主管機關</th><th>收件截止</th></tr></thead><tbody id="tb"></tbody></table>'
@@ -150,6 +150,30 @@ for k,(s,lab) in AUD.items():
     page(p,f'適合{lab}的獎補助 – {NAME}',f'整理適合{lab}申請的政府獎勵與補助計畫 {len(v)} 項，依收件狀態與截止日排序。',rows(v[:300]),[itemlist(p,v,f'{lab}可申請的獎補助'),{"@type":"Audience","audienceType":lab}],[('/audiences/','依申請對象'),(p,lab)],f'共 {len(v)} 項，先列收件中與即將開放者（最多顯示 300 項）。')
 page('/audiences/',f'依申請對象瀏覽獎補助 – {NAME}','依企業、民間團體、學校研究單位、個人青年等申請身分，找出可以申請的政府獎勵與補助。',
  '<ul class="tiles wide">'+''.join(f'<li><a href="/audiences/{AUD[k][0]}.html">{AUD[k][1]}<span>{aud_counts[k]}</span></a></li>' for k in AUD if aud_counts[k])+'</ul>',[],[('/audiences/','依申請對象')])
+def _clip(t,n):
+    t=URLRE.sub('',t or '').strip()
+    return t if len(t)<=n else t[:n].rstrip('，,、；; ')+'…'
+def who_sentence(i,tg,rg,amt):
+    nm=_clip(i.get('name') or '',60); org=i.get('org') or '主管機關'
+    tgt=_clip(i.get('target') or '',80); st=i.get('status') or ''
+    h=int(hashlib.md5(str(i['id']).encode()).hexdigest(),16)
+    if tgt:
+        lead=[f'「{nm}」由{org}辦理，公告寫明的申請對象是「{tgt}」，送件前先逐項核對自己是否屬於這個範圍。',
+              f'{org}主辦的「{nm}」，開放給「{tgt}」申請；資格若有疑義，以主管機關公告全文的解釋為準。',
+              f'想申請{org}的「{nm}」，先看公告所列的申請對象「{tgt}」，確認單位性質、規模或身分都符合再準備文件。'][h%3]
+    else:
+        lead=f'「{nm}」由{org}辦理，公告未另外列出申請對象，請直接向{org}確認是否符合資格。'
+    parts=[lead]
+    if tg: parts.append('以申請人身分來看，本站將它歸入'+'、'.join(f'「{t}」' for t in tg)+'可申請的計畫。')
+    if rg and rg!='全國': parts.append(f'適用地區為{rg}，通常限於在{rg}設籍、設立或執行的申請案。')
+    elif rg=='全國': parts.append('適用地區為全國，各地申請人都可以提出。')
+    if amt: parts.append(f'補助內容方面，公告摘要提到「{_clip(amt[0],50)}」。')
+    dl=i.get('deadlineText') or ''
+    if st=='開放中': parts.append('目前正在收件'+('，截止日為 '+dl if dl else '')+'。')
+    elif st=='即將開放': parts.append('目前尚未開始收件'+('，受理開始日為 '+i['start'] if i.get('start') else '')+'。')
+    elif st=='已截止': parts.append('本期收件已截止，可留意'+org+'之後是否再公告下一期。')
+    elif st=='常態性/依公告': parts.append('屬於常態受理或依公告辦理的計畫，送件前請先向'+org+'確認是否仍在受理。')
+    return ''.join(parts)
 # 單筆計畫頁
 for i in IT:
     p=f'/grants/{i["id"]}.html'; s=summ(i); sib=[x for x in srt(ORGS[i['org']]) if x['id']!=i['id']][:5]
@@ -163,11 +187,9 @@ for i in IT:
     elsent=[x for x in pick(i,ELIG) if x not in amt and x not in docs][:3] if len(sents(s))>1 else []
     rg=('、'.join(i.get('regions') or [])) or i.get('region') or ''
     plain=[]
-    if i.get('target'): plain.append(f'公告寫的申請對象是「{i["target"]}」，申請者的身分要和這段文字相符。')
+    # 2026-12-28 GEO #9：原本每頁相同的模板句「申請者的身分要和這段文字相符」，改成依該計畫的名稱、主管機關、申請對象、對象類別、地區、狀態、截止日與補助內容組合
     _tg=[t for t in (i.get('targets') or []) if t!='其他']
-    if _tg: plain.append('本站把它歸在「'+'、'.join(_tg)+'」可申請的類別。')
-    if rg and rg!='全國': plain.append(f'適用地區是{rg}，通常要在當地設籍、設立或在當地執行。')
-    elif rg=='全國': plain.append('適用地區是全國，不限縣市。')
+    plain.append(who_sentence(i,_tg,rg,amt))
     plain+= [f'公告摘要提到：{x}。' for x in elsent]
     miss=[]
     if i.get('target'): miss.append(f'申請者不屬於「{i["target"][:60]}」所列對象。')
@@ -238,12 +260,27 @@ pages.extend(f'/weekly/{w}.html' for w in OLDW)
 _IK='/workspace/shared-data/indexnow_key.txt'   # 2026-11-16 GEO#14：IndexNow 金鑰檔（公開檔案，供 Bing 驗證）
 if os.path.exists(_IK): _k=open(_IK).read().strip(); open(f'{OUT}/{_k}.txt','w').write(_k)
 open(f'{OUT}/robots.txt','w').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ['GPTBot','OAI-SearchBot','ChatGPT-User','PerplexityBot','ClaudeBot','Claude-SearchBot','anthropic-ai','Google-Extended','Googlebot','Bingbot','Applebot-Extended','CCBot','meta-externalagent','Amazonbot','*'])+f'Sitemap: {BASE}/sitemap.xml\n')
-# 2026-11-16：lastmod 只在頁面內容（去掉日期時間後）真的變動時才更新，避免每天全部同一天
+# 2026-12-28 GEO #7：lastmod 只在該頁內容或狀態真的變動時才更新。
+# 雜湊只忽略「每次建置都會變、但不代表內容改變」的欄位：頁首「資料更新」時間、Dataset 的 dateModified、CSS 版本號；
+# 截止日、狀態等日期仍計入雜湊，所以截止日或狀態改變時 lastmod 會更新。
+# 舊狀態檔用的是「去掉所有日期」的雜湊，若舊雜湊仍相符，視為內容未變並沿用原 lastmod（一次性轉換）。
 _LMF=f'{H}/gk_lastmod.json'; _LM=json.load(open(_LMF)) if os.path.exists(_LMF) else {}
+def _fpath(p): return OUT+(p+'index.html' if p.endswith('/') else p)
+def _h_new(t): return hashlib.md5(re.sub(r'資料更新 \d{4}-\d{2}-\d{2} \d{1,2}:\d{2}|"dateModified": ?"[^"]*"|gk\.css\?v=\w+','',t).encode()).hexdigest()
+def _h_old(t): return hashlib.md5(re.sub(r'\d{4}[-/]\d{2}[-/]\d{2}([ T]\d{1,2}:\d{2})?|\d{1,2}:\d{2}|gk\.css\?v=\w+','',t).encode()).hexdigest()
 for _p in pages:
-    if _p in PLM_KEY and _LM.get(_p,[None])[0]!=PLM_KEY[_p]: _LM[_p]=[PLM_KEY[_p],TODAY]
+    _fp=_fpath(_p)
+    if not os.path.exists(_fp): continue
+    _t=open(_fp,encoding='utf-8').read(); _n=_h_new(_t); _prev=_LM.get(_p)
+    if _prev and _prev[0] in (_n,_h_old(_t)): _LM[_p]=[_n,_prev[1]]
+    else: _LM[_p]=[_n,TODAY]
+# 2026-12-28 GEO #9：已截止的計畫頁與舊週報頁不列入 sitemap（頁面保留，供既有連結存取）
+_CLOSED={f'/grants/{i["id"]}.html' for i in IT if i.get('status')=='已截止'}
+_OLDWK={f'/weekly/{w}.html' for w in OLDW}
+SM=[p for p in pages if p not in _CLOSED and p not in _OLDWK]
 if not DRY: json.dump(_LM,open(_LMF,'w'))
-open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{(_LM.get(p) or [0,TODAY])[1]}</lastmod></url>\n' for p in pages)+'</urlset>\n')
+open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{(_LM.get(p) or [0,TODAY])[1]}</lastmod></url>\n' for p in SM)+'</urlset>\n')
+print(f'sitemap：列入 {len(SM)} 頁（產生 {len(pages)} 頁；移出已截止計畫頁 {len(_CLOSED & set(pages))}、舊週報頁 {len(_OLDWK & set(pages))}）')
 open(f'{OUT}/llms.txt','w').write(f'''# {NAME}（Taiwan Grant & Award Information，www.grantking.tw）
 > 臺灣公部門獎勵與補助計畫目錄：以主管機關、申請對象與截止日期整理中央部會、縣市政府與鄉鎮市區公所的公告，現行 {len(IT):} 項，每日清晨更新（最近：{GEN}，台北時間）。
 
