@@ -169,6 +169,38 @@ for r in rows:
     assert not any(isinstance(v, str) and STRONG.search(v) for v in r.values()), r['name']
     if not r['name']: print('WARN 名稱空白', r['id'])
 
+# GB-106（2026-12-28）合規：公開資料不得出現 .pdf 檔案連結。官方連結若是 PDF，改連到同一公告的官方網頁版或該計畫官方網站；
+# 備註中的歷年 PDF 參考連結改連到該計畫目前的官方網頁。只改產生出的公開資料，不動來源 CSV。
+PDF_HTML = {
+    'https://bdsone.taitung.gov.tw/photodata/20260305201601_a5d87a.pdf': 'https://taitungsbir.taitung.gov.tw/',
+    'https://pthg-sbir.nptu.edu.tw/wp-content/uploads/2026/06/%E5%B1%8F%E6%9D%B1%E7%B8%A3115%E5%B9%B4%E5%BA%A6SBIR%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf': 'https://pthg-sbir.nptu.edu.tw/%e8%a8%88%e7%95%ab%e7%94%b3%e8%ab%8b/',
+    'https://pthg-sbir.nptu.edu.tw/wp-content/uploads/2024/10/%E5%B1%8F%E6%9D%B1%E7%B8%A3113%E5%B9%B4%E5%BA%A6SBIR%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf': 'https://pthg-sbir.nptu.edu.tw/%e8%a8%88%e7%95%ab%e7%94%b3%e8%ab%8b/',
+    'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032126/ch05/type3/gov87/num12/Eg.pdf': 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032126/ch05/type3/gov87/num12/Eg.htm',
+    'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032176/ch05/type3/gov87/num8/Eg.pdf': 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032176/ch05/type3/gov87/num8/Eg.htm',
+    'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032135/ch07/type2/gov88/num17/Eg.pdf': 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032135/ch07/type2/gov88/num17/Eg.htm',
+    'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032116/ch05/type3/gov87/num10/Eg.pdf': 'https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032116/ch05/type3/gov87/num10/Eg.htm',
+    'https://www.sme.gov.tw/drsme/drsme/Content/Files/Plan/%e6%8f%90%e4%be%9b%e7%a2%b3%e5%81%a5%e6%aa%a2%e8%88%87AI%e8%b2%a1%e5%8b%99%e6%9c%8d%e5%8b%99_%e6%87%b6%e4%ba%ba%e5%8c%85_115%e5%b9%b4.pdf': 'https://www.sme.gov.tw/drsme/',
+    'https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/334/RelFile/0/96481/11f52b15-d1a9-4441-a884-73eb5bc3a3df.pdf': 'https://edbkcg.kcg.gov.tw/',
+    'https://hchg-sbir.org/wp-content/uploads/2025/06/114e5b9b4e5baa6e696b0e7abb9e7b8a3sbir_e687b6e4babae58c85-1.pdf': 'https://hchg-sbir.org/',
+}
+PDF_URL = re.compile(r'https?://[^\s；;，,「」]*?\.pdf(?:\?[^\s；;，,）)「」]*)?', re.I)   # 檔名可能含括號
+def unpdf(v, fallback=''):
+    if not isinstance(v, str) or '.pdf' not in v.lower(): return v
+    def sub(m):
+        u = m.group(0)
+        if u in PDF_HTML: return PDF_HTML[u]
+        g = re.sub(r'\.pdf$', '.htm', u, flags=re.I)
+        if 'gazette.nat.gov.tw' in u and g != u: return g   # 行政院公報：同一公告的網頁版
+        if fallback and '.pdf' not in fallback.lower(): return fallback
+        return 'https://kh-sbir.kcg.gov.tw/' if 'youthfirst.yda.gov.tw' in u else ''
+    v = PDF_URL.sub(sub, v)
+    v = re.sub(r'(官方計畫)?PDF(?=：)', '網頁', v)
+    return v
+for r in rows:
+    fb = r['url'] if r.get('url') and '.pdf' not in r['url'].lower() else ''
+    for k, v in list(r.items()):
+        if isinstance(v, str): r[k] = unpdf(v, fb if k != 'url' else '')
+
 # 2026-12-14：民眾申請指南（guides/guides.json → guides_lib）。併入網站清單（data.js），data.json 另放 guides 欄位，不動 items，
 # 以免影響獎補助資訊網、研發補助王等讀 data.json 的下游。
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

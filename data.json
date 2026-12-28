@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 04:01",
+ "generated": "2026-12-28 10:29",
  "fetched": "2026-12-28 02:10",
  "count": 3150,
  "histCount": 45664,
@@ -83,7 +83,7 @@
     "企業"
    ],
    "summary": "115年度線上申請至3/31 23:59，聚焦綠色永續、農業食品科技、觀光文創。116年度尚未公告。",
-   "url": "https://bdsone.taitung.gov.tw/photodata/20260305201601_a5d87a.pdf",
+   "url": "https://taitungsbir.taitung.gov.tw/",
    "sourceType": "政府",
    "firstSeen": "2026-10-09",
    "updated": "2026-10-09",
@@ -495,7 +495,7 @@
    "status": "已截止",
    "cycle": "每年約4–5月開收、5–6月截止（依113:4/17–5/23、114:4/18–5/27、115:5月–6/17）",
    "nextOpen": "預估：116年約4–5月開收、5–6月截止（預估）",
-   "notes": "113:https://youthfirst.yda.gov.tw/media/file/113%E5%B9%B4%E5%BA%A6%E9%AB%98%E9%9B%84%E5%B8%82%E6%94%BF%E5%BA%9C%E5%9C%B0%E6%96%B9%E7%94%A2%E6%A5%AD%E5%89%B5%E6%96%B0%E7%A0%94%E7%99%BC%E6%8E%A8%E5%8B%95%E8%A8%88%E7%95%AB(%E5%9C%B0%E6%96%B9%E5%9E%8BSBIR)%20%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf；114:https://kh-sbir.kcg.gov.tw/cp.aspx?n=52B57FCAB5D3C7CA",
+   "notes": "113:https://kh-sbir.kcg.gov.tw/News_Content.aspx?n=FC0B2F4FF5CE17DD&s=04CC096AB8BFFD60&sms=6F0924F61C9D265B；114:https://kh-sbir.kcg.gov.tw/cp.aspx?n=52B57FCAB5D3C7CA",
    "year": "115",
    "parent": "",
    "kind": "現行"
@@ -619,7 +619,7 @@
    "status": "已截止",
    "cycle": "每年約5–6月公告、7月截止（依114:6/12公告–7/11、115:5/15–7/1）",
    "nextOpen": "預估：116年約5–6月公告、7月截止（預估）",
-   "notes": "114:https://hchg-sbir.org/wp-content/uploads/2025/06/114e5b9b4e5baa6e696b0e7abb9e7b8a3sbir_e687b6e4babae58c85-1.pdf",
+   "notes": "114:https://hchg-sbir.org/",
    "year": "115",
    "parent": "",
    "kind": "現行"
@@ -734,7 +734,7 @@
     "企業"
    ],
    "summary": "115年度收件至7/17下午3時，上限100萬、≤50%；郵寄或親送屏東大學。",
-   "url": "https://pthg-sbir.nptu.edu.tw/wp-content/uploads/2026/06/%E5%B1%8F%E6%9D%B1%E7%B8%A3115%E5%B9%B4%E5%BA%A6SBIR%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf",
+   "url": "https://pthg-sbir.nptu.edu.tw/%e8%a8%88%e7%95%ab%e7%94%b3%e8%ab%8b/",
    "sourceType": "政府",
    "firstSeen": "2026-10-09",
    "updated": "2026-10-09",
@@ -743,7 +743,7 @@
    "status": "已截止",
    "cycle": "每年約6月公告、7–8月截止（依113:8/23、114:8/11、115:7/17）",
    "nextOpen": "預估：116年約6月公告、7–8月截止（預估）",
-   "notes": "113:https://pthg-sbir.nptu.edu.tw/wp-content/uploads/2024/10/%E5%B1%8F%E6%9D%B1%E7%B8%A3113%E5%B9%B4%E5%BA%A6SBIR%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf；114:8/11（彙整）",
+   "notes": "113:https://pthg-sbir.nptu.edu.tw/%e8%a8%88%e7%95%ab%e7%94%b3%e8%ab%8b/；114:8/11（彙整）",
    "year": "115",
    "parent": "",
    "kind": "現行"
@@ -805,7 +805,7 @@
    "status": "已截止",
    "cycle": "",
    "nextOpen": "",
-   "notes": "截止日已對照數產署公告；公報：https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032116/ch05/type3/gov87/num10/Eg.pdf",
+   "notes": "截止日已對照數產署公告；公報：https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032116/ch05/type3/gov87/num10/Eg.htm",
    "year": "115",
    "parent": "",
    "kind": "現行"
@@ -860,7 +860,7 @@
     "企業"
    ],
    "summary": "補助後量子密碼（PQC）資安解決方案研發與驗證；115/7/9公告（產服字第1156000404號），DIGITAL+線上申請至8/10下午5時，已截止。",
-   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032126/ch05/type3/gov87/num12/Eg.pdf",
+   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032126/ch05/type3/gov87/num12/Eg.htm",
    "sourceType": "政府",
    "firstSeen": "2026-10-09",
    "updated": "2026-11-16",
@@ -1242,7 +1242,7 @@
     "企業"
    ],
    "summary": "補助發展AI Agent智慧服務代理人應用；115/9/21公告，DIGITAL+線上申請至10/20下午5時，不收紙本。",
-   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032176/ch05/type3/gov87/num8/Eg.pdf",
+   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032176/ch05/type3/gov87/num8/Eg.htm",
    "sourceType": "政府",
    "firstSeen": "2026-10-09",
    "updated": "2026-10-21",
@@ -1684,7 +1684,7 @@
     "企業"
    ],
    "summary": "全額補助零自籌，提供碳健檢報告、ESG自評表、證書與減碳建議；113、114年曾獲碳盤查補助者不得申請。申請系統顯示企業自行申請暫停受理，本年度申請家數已達上限。",
-   "url": "https://www.sme.gov.tw/drsme/drsme/Content/Files/Plan/%e6%8f%90%e4%be%9b%e7%a2%b3%e5%81%a5%e6%aa%a2%e8%88%87AI%e8%b2%a1%e5%8b%99%e6%9c%8d%e5%8b%99_%e6%87%b6%e4%ba%ba%e5%8c%85_115%e5%b9%b4.pdf",
+   "url": "https://www.sme.gov.tw/drsme/",
    "sourceType": "政府",
    "firstSeen": "2026-10-09",
    "updated": "2026-12-28",
@@ -2517,7 +2517,7 @@
    "status": "開放中",
    "cycle": "",
    "nextOpen": "",
-   "notes": "官方計畫PDF：https://www.ud.taichung.gov.tw/media/1385558/115年度臺中市老舊街區活化整修補助計畫.pdf",
+   "notes": "網頁：https://www.ud.taichung.gov.tw/28928/28931/28937/3231245",
    "year": "115",
    "parent": "",
    "kind": "現行"
@@ -3136,7 +3136,7 @@
     "個人/青年"
    ],
    "summary": "115/7/24訂定作業原則，可補助農企業強化加工設備、提升加工量能；受理期間另行公告。",
-   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032135/ch07/type2/gov88/num17/Eg.pdf",
+   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032135/ch07/type2/gov88/num17/Eg.htm",
    "sourceType": "政府",
    "firstSeen": "2026-10-09",
    "updated": "2026-12-28",
@@ -94768,7 +94768,7 @@
    "status": "已截止",
    "cycle": "年度",
    "nextOpen": "2027-09（依公告）",
-   "notes": "簡章：https://www.cip.gov.tw/data/news/202609/T-05173497.pdf?s=B1A6251DD79AEF6A&c=0C696A60FA2CCC03AA2050BA1B8AE12A&fn=0FB83F61A39120AF493D248112342004AF3464C538565817B3CFECB412DB3B54；社會創新平台 https://si.taiwan.gov.tw/；屬獎項非經費補助",
+   "notes": "簡章：https://www.cip.gov.tw/zh-tw/news/data-list/C78C8EAE23CC8989/39CF6EDD004314A18058FB779C868130-info.html；社會創新平台 https://si.taiwan.gov.tw/；屬獎項非經費補助",
    "year": "115",
    "parent": "社會創新產品及服務採購獎勵",
    "kind": "現行"
@@ -95233,7 +95233,7 @@
     "其他"
    ],
    "summary": "補助營業場所裝修、商品包裝設計、數位服務及網路行銷方案費；每件上限30萬元、相鄰攤聯合申請可酌增至20%；115/10/21至11/23受理，總預算約800萬。",
-   "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/334/RelFile/0/96481/11f52b15-d1a9-4441-a884-73eb5bc3a3df.pdf",
+   "url": "https://edbkcg.kcg.gov.tw/",
    "sourceType": "高雄市政府經發局公告（PDF）",
    "firstSeen": "2026-10-26",
    "updated": "2026-11-24",
