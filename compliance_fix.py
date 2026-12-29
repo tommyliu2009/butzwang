@@ -4,7 +4,7 @@
 用法：compliance_fix.py <網站資料夾>"""
 import os, re, sys, glob
 d = sys.argv[1]
-AD = '<span class="rh-contact">仁禾資訊管理<br>tommyliu2009@gmail.com<br>Line 帳號: tommyliu2009</span>'
+AD = '<span class="rh-contact">仁禾資訊管理<br><a href="mailto:tommyliu2009@gmail.com">tommyliu2009@gmail.com</a><br>Line 帳號: tommyliu2009</span>'
 n_cta = n_fab = n_same = n_txt = 0
 for p in glob.glob(os.path.join(d, '**', '*.html'), recursive=True) + glob.glob(os.path.join(d, '**', '*.txt'), recursive=True):
     if '/.git/' in p.replace('\\', '/'): continue
